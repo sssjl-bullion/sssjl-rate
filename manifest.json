@@ -1,1 +1,1 @@
-{"name": "SSSJL Live Bullion Rate", "short_name": "SSSJL Rate", "start_url": "/sssjl-rate/", "display": "standalone", "background_color": "#160b24", "theme_color": "#d4af37", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
+{"name": "SSSJL Live Bullion Rate", "short_name": "SSSJL Rate", "start_url": "/sssjl-rate/", "display": "standalone", "background_color": "#160b24", "theme_color": "#d4af37", "icons": [{"src": "icon.png?v=2", "sizes": "512x512", "type": "image/png"}]}
