@@ -13,16 +13,23 @@ body{
   background-size: 100% 100%;
   font-family:'Segoe UI',sans-serif;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:15px;margin:0;color:#fff
 }
-.box{background:rgba(22, 11, 36, 0.88);backdrop-filter:blur(4px);border:2px solid #d4af37;border-radius:12px;width:100%;max-width:400px;padding:18px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,0.85)}
+.box{background:rgba(22, 11, 36, 0.88);backdrop-filter:blur(4px);border:2px solid #d4af37;border-radius:12px;width:100%;max-width:420px;padding:18px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,0.85)}
 .card{background:rgba(35, 18, 56, 0.90);border:1px solid #4c2875;border-radius:8px;padding:10px;margin:12px 0}
 .row{display:flex;justify-content:space-between;padding:8px 5px;border-bottom:1px solid #381c59;font-weight:bold;font-size:14px}
 .row:last-child{border:none}
 .dot{color:#ff3b30;animation:b 1s infinite}@keyframes b{50%{opacity:0}}
-.calc,.sbox{display:flex;gap:6px;margin-top:8px}
-input,select{background:#160b24;color:#fff;border:1px solid #d4af37;padding:8px;border-radius:6px;font-weight:bold;width:100%;outline:none}
+.calc-grid{display:grid;grid-template-columns:1.3fr 1fr 0.9fr 0.8fr;gap:5px;margin-top:8px;text-align:left}
+.lbl{font-size:10px;color:#d4af37;font-weight:bold;margin-bottom:3px;display:block;text-align:center}
+input,select{background:#160b24;color:#fff;border:1px solid #d4af37;padding:7px 4px;border-radius:6px;font-weight:bold;width:100%;box-sizing:border-box;outline:none;font-size:12px;text-align:center}
+.gst-box{background:#1b0d2e;color:#a7f3d0;border:1px solid #3b205c;padding:7px 4px;border-radius:6px;font-weight:bold;font-size:12px;text-align:center}
+.brk-box{display:none;background:#160b24;border:1px solid #d4af37;border-radius:8px;padding:10px;margin-top:10px}
+.brk-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;border-bottom:1px solid #381c59;padding-bottom:8px;margin-bottom:8px}
+.brk-lbl{font-size:11px;color:#b8a9c9;font-weight:bold}
+.brk-val{font-size:13px;color:#fff;font-weight:bold;margin-top:3px}
+.tot-val{font-size:16px;font-weight:bold;color:#ffd700}
+.sbox{display:flex;gap:6px;margin-top:8px}
 .sbtn{background:#d4af37;color:#160b24;border:none;padding:8px 14px;border-radius:6px;font-weight:bold;cursor:pointer;white-space:nowrap}
 .sbtn:hover{background:#ffd700}
-.res{margin-top:8px;font-size:15px;font-weight:bold;color:#ffd700}
 .wa-btn{display:block;background:#25D366;color:#000;text-decoration:none;font-weight:bold;padding:10px;border-radius:8px;margin:12px 0;font-size:14px}
 table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
 th,td{padding:7px 4px;border-bottom:1px solid #381c59;text-align:center}
@@ -42,14 +49,24 @@ th{color:#ffd700;background:#1b0d2e;position:sticky;top:0}
 
 <div class="card">
 <div style="color:#d4af37;font-size:12px;font-weight:bold">GOLD / SILVER CALCULATOR</div>
-<div class="calc">
-<select id="m" onchange="calc()"><option value="11865.0">22K Gold</option><option value="170.0">Silver</option></select>
-<input type="number" id="w" placeholder="Grams (e.g. 8)" oninput="calc()">
-</div>
-<div class="res" id="out">Total: ₹0.00</div>
+<div class="calc-grid">
+  <div><span class="lbl">METAL</span><select id="m" onchange="calc()"><option value="11865.0">22K Gold</option><option value="170.0">Silver</option></select></div>
+  <div><span class="lbl">GRAM</span><input type="number" id="w" placeholder="e.g. 5" oninput="calc()"></div>
+  <div><span class="lbl">V.A %</span><select id="va" onchange="calc()"><option value='1' >1%</option><option value='2' >2%</option><option value='3' >3%</option><option value='4' >4%</option><option value='5' >5%</option><option value='6' >6%</option><option value='7' >7%</option><option value='8' >8%</option><option value='9' >9%</option><option value='10' >10%</option><option value='11' selected>11%</option><option value='12' >12%</option><option value='13' >13%</option><option value='14' >14%</option><option value='15' >15%</option><option value='16' >16%</option><option value='17' >17%</option><option value='18' >18%</option><option value='19' >19%</option><option value='20' >20%</option><option value='21' >21%</option><option value='22' >22%</option><option value='23' >23%</option><option value='24' >24%</option><option value='25' >25%</option></select></div>
+  <div><span class="lbl">GST 3%</span><div class="gst-box">3%</div></div>
 </div>
 
-<a class="wa-btn" href="https://wa.me/?text=%2ASARAVANA%20STORES%20%28JEWEL%29%20SUPER%20LIMITED%2A%0ALive%20Bullion%20Rate%20%2812-12-2026%2009%3A48%20AM%29%0A%0A%E2%80%A2%2022K%20Gold%20%281g%29%3A%20%E2%82%B911%2C865.00%20%28%2B%E2%82%B985%20%E2%96%B2%29%0A%E2%80%A2%2022K%20Gold%20%288g%29%3A%20%E2%82%B994%2C920.00%0A%E2%80%A2%20Silver%20%281g%29%3A%20%E2%82%B9170.00%20%28%E2%82%B90%29%0A%0ALive%20Link%3A%20https%3A//sssjl-bullion.github.io/sssjl-rate/">📲 Share Rate on WhatsApp</a>
+<div class="brk-box" id="brk">
+  <div class="brk-grid">
+    <div><div class="brk-lbl" id="lbl_g">0g Rate</div><div class="brk-val" id="val_g">₹0</div></div>
+    <div><div class="brk-lbl" id="lbl_va">V.A (11%)</div><div class="brk-val" id="val_va">₹0</div></div>
+    <div><div class="brk-lbl">GST (3%)</div><div class="brk-val" id="val_gst">₹0</div></div>
+  </div>
+  <div class="tot-val" id="out">Grand Total: ₹0</div>
+</div>
+</div>
+
+<a class="wa-btn" href="https://wa.me%2ASARAVANA%20STORES%20%28JEWEL%29%20SUPER%20LIMITED%2A%0ALive%20Bullion%20Rate%20%2812-12-2026%2009%3A48%20AM%29%0A%0A%E2%80%A2%2022K%20Gold%20%281g%29%3A%20%E2%82%B911%2C865.00%20%28%2B%E2%82%B985%20%E2%96%B2%29%0A%E2%80%A2%2022K%20Gold%20%288g%29%3A%20%E2%82%B994%2C920.00%0A%E2%80%A2%20Silver%20%281g%29%3A%20%E2%82%B9170.00%20%28%E2%82%B90%29%0A%0ALive%20Link%3A%20https%3A//github.io">📲 Share Rate on WhatsApp</a>
 
 <div class="card">
 <div style="color:#d4af37;font-size:12px;font-weight:bold">FULL RATE HISTORY</div>
@@ -68,7 +85,20 @@ th{color:#ffd700;background:#1b0d2e;position:sticky;top:0}
 function calc(){
   let r = parseFloat(document.getElementById('m').value) || 0;
   let w = parseFloat(document.getElementById('w').value) || 0;
-  document.getElementById('out').innerText = 'Total: ₹' + (r * w).toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2});
+  let vaP = parseFloat(document.getElementById('va').value) || 0;
+  let brk = document.getElementById('brk');
+  if(w <= 0){ brk.style.display = 'none'; return; }
+  brk.style.display = 'block';
+  let base = r * w;
+  let vaAmt = base * (vaP / 100);
+  let gstAmt = (base + vaAmt) * 0.03;
+  let tot = base + vaAmt + gstAmt;
+  document.getElementById('lbl_g').innerText = w + 'g Rate';
+  document.getElementById('val_g').innerText = '₹' + Math.round(base).toLocaleString('en-IN');
+  document.getElementById('lbl_va').innerText = 'V.A (' + vaP + '%)';
+  document.getElementById('val_va').innerText = '₹' + Math.round(vaAmt).toLocaleString('en-IN');
+  document.getElementById('val_gst').innerText = '₹' + Math.round(gstAmt).toLocaleString('en-IN');
+  document.getElementById('out').innerText = 'Grand Total: ₹' + Math.round(tot).toLocaleString('en-IN');
 }
 function fmtDate(el){
   let v = el.value.replace(/\D/g, '');
