@@ -6,11 +6,11 @@
 <style>
 body{
   background-color: #120720;
-  background-image: linear-gradient(rgba(13, 6, 23, 0.55), rgba(13, 6, 23, 0.65)), url('logo.png.jpg');
+  background-image: linear-gradient(rgba(13, 6, 23, 0.35), rgba(13, 6, 23, 0.45)), url('bg.png');
   background-repeat: no-repeat;
   background-position: center center;
   background-attachment: fixed;
-  background-size: 380px auto;
+  background-size: contain;
   font-family:'Segoe UI',sans-serif;display:flex;justify-content:center;padding:15px;margin:0;color:#fff
 }
 .box{background:rgba(22, 11, 36, 0.85);backdrop-filter:blur(5px);border:2px solid #d4af37;border-radius:12px;width:100%;max-width:400px;padding:18px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,0.8)}
@@ -54,7 +54,7 @@ th{color:#ffd700;background:#1b0d2e;position:sticky;top:0}
 <div class="card">
 <div style="color:#d4af37;font-size:12px;font-weight:bold">FULL RATE HISTORY</div>
 <div class="sbox">
-<input type="text" id="srch" maxlength="10" placeholder="DDMMYYYY (e.g. 11122026)" oninput="fmtDate(this)">
+<input type="text" id="srch" maxlength="10" placeholder="DDMMYYYY (e.g. 13122026)" oninput="fmtDate(this)">
 <button class="sbtn" onclick="filterHist()">Search</button>
 </div>
 <div style="max-height:220px;overflow-y:auto">
