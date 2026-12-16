@@ -206,8 +206,9 @@ function filterHist(){
   }
 }
 </script>
-</body>
+<script>document.addEventListener("DOMContentLoaded",function(){const tb=document.querySelector("table tbody")||document.querySelector("table");const inp=document.querySelector("input[placeholder*=DDMMYYYY]");const btn=Array.from(document.querySelectorAll("button")).find(b=>b.textContent.includes("Search"));function filt(){const q=(inp?inp.value:"").replace(/[^0-9]/g,"");const rows=Array.from(tb.querySelectorAll("tr")).filter(r=>r.querySelector("td"));rows.forEach((r,i)=>{if(!q){r.style.display=(i===0)?"":"none";}else{const d=r.cells[0].textContent.replace(/[^0-9]/g,"");r.style.display=d.includes(q)?"":"none";}});}if(inp){inp.addEventListener("input",filt);}if(btn){btn.addEventListener("click",function(e){e.preventDefault();filt();});}filt();});</script></body>
 </html>
+
 
 
 
