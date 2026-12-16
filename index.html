@@ -35,9 +35,9 @@ table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
 th,td{padding:7px 4px;border-bottom:1px solid #381c59;text-align:center}
 th{color:#ffd700;background:#1b0d2e;position:sticky;top:0}
 </style>
-<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 
-<script>window.OneSignalDeferred=window.OneSignalDeferred||[];OneSignalDeferred.push(async function(OneSignal){await OneSignal.init({appId:"d76bda7b-7324-41ca-a470-8c22c3582965",serviceWorkerParam:{scope:"/sssjl-rate/"},serviceWorkerPath:"/sssjl-rate/OneSignalSDKWorker.js"});});async function enableAlerts(){OneSignalDeferred.push(async function(os){try{await os.Notifications.requestPermission();await os.User.PushSubscription.optIn();alert("Subscribed ID: "+os.User.PushSubscription.id);}catch(e){alert("Err: "+e.message);}});}</script></head>
+
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script></head>
 <body>
 <div class="box">
 <img src="icon.png" style="width:62px;height:62px;border-radius:50%;border:2px solid #d4af37;margin-bottom:6px">
