@@ -185,11 +185,11 @@ function calc(){
   let gstAmt = (base + vaAmt) * 0.03;
   let tot = base + vaAmt + gstAmt;
   document.getElementById('lbl_g').innerText = w + 'g Rate';
-  document.getElementById('val_g').innerText = '?' + Math.round(base).toLocaleString('en-IN');
+  document.getElementById('val_g').innerText = '₹' + Math.round(base).toLocaleString('en-IN');
   document.getElementById('lbl_va').innerText = 'V.A (' + vaP + '%)';
-  document.getElementById('val_va').innerText = '?' + Math.round(vaAmt).toLocaleString('en-IN');
-  document.getElementById('val_gst').innerText = '?' + Math.round(gstAmt).toLocaleString('en-IN');
-  document.getElementById('out').innerText = 'Grand Total: ?' + Math.round(tot).toLocaleString('en-IN');
+  document.getElementById('val_va').innerText = '₹' + Math.round(vaAmt).toLocaleString('en-IN');
+  document.getElementById('val_gst').innerText = '₹' + Math.round(gstAmt).toLocaleString('en-IN');
+  document.getElementById('out').innerText = 'Grand Total: ₹' + Math.round(tot).toLocaleString('en-IN');
 }
 function fmtDate(el){
   let v = el.value.replace(/\D/g, '₹');
