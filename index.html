@@ -87,8 +87,103 @@ th{color:#ffd700;background:#1b0d2e;position:sticky;top:0}
   border: none !important;
 }
 </style>
+<style id="sssjlUpgradeCSS">
+#langToggleWrap {
+  position: fixed;
+  top: 10px;
+  right: 12px;
+  z-index: 99999;
+}
+#langToggleBtn {
+  background: linear-gradient(135deg, #ffd700, #d4af37);
+  color: #160b24;
+  border: 1.5px solid #fff;
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+}
+.calc-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.c-tab {
+  background: #2b1347;
+  color: #ffd700;
+  border: 1px solid #4a2574;
+  border-radius: 6px;
+  padding: 6px 4px;
+  font-size: 10.5px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.c-tab.active {
+  background: linear-gradient(135deg, #ffd700, #d4af37);
+  color: #160b24;
+  border-color: #ffd700;
+}
+#extraCalcBox {
+  background: rgba(43, 19, 71, 0.65);
+  border: 1px solid #4a2574;
+  border-radius: 10px;
+  padding: 10px;
+  margin-top: 8px;
+}
+.ec-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.ec-input, .ec-select {
+  width: 100%;
+  background: #160b24;
+  color: #ffd700;
+  border: 1px solid #d4af37;
+  border-radius: 6px;
+  padding: 6px;
+  font-size: 12px;
+  font-weight: bold;
+  text-align: center;
+  box-sizing: border-box;
+}
+.ec-res {
+  background: #160b24;
+  border: 1px dashed #d4af37;
+  border-radius: 6px;
+  padding: 7px;
+  color: #25D366;
+  font-size: 12px;
+  font-weight: bold;
+  text-align: center;
+}
+#rateAlertToast {
+  display: none;
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #1a0b2e, #2b1347);
+  color: #ffd700;
+  border: 2px solid #ffd700;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: bold;
+  z-index: 999999;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.8);
+  text-align: center;
+  max-width: 90%;
+}
+</style>
 </head>
 <body>
+<div id="langToggleWrap"><button id="langToggleBtn" type="button" onclick="toggleLang()">தமிழ் / EN</button></div>
+<div id="rateAlertToast"></div>
 <div class="box">
 <img src="icon.png" style="width:62px;height:62px;border-radius:50%;border:2px solid #d4af37;margin-bottom:6px">
 <div style="color:#ffd700;font-weight:bold;font-size:15px">SARAVANA STORES ( JEWEL ) SUPER LIMITED</div>
@@ -99,6 +194,11 @@ th{color:#ffd700;background:#1b0d2e;position:sticky;top:0}
 <div class="row"><span>22K Gold (1g)</span><span style='color:#ffd700'>₹11,700.00</span><span style='color:#f87171'>-₹10 ▼</span></div>
 <div class="row"><span>22K Gold (8g)</span><span style='color:#ffd700'>₹93,600.00</span><span style='color:#f87171'>-₹80 ▼</span></div>
 <div class="row"><span>Silver (1g)</span><span style='color:#e5e7eb'>₹165.00</span><span style='color:#f87171'>-₹5 ▼</span></div>
+<div id="platinumRow" style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-top:1px solid rgba(212,175,55,0.25);font-size:13px;font-weight:bold">
+  <span class="lbl-plat" style="color:#e0c3fc">Platinum (1g)</span>
+  <span id="platRateVal" style="color:#ffd700">₹3,250.00</span>
+  <span id="platDiffVal" style="color:#25D366;font-size:11px">LIVE</span>
+</div>
 </div>
 
 <div class="card">
@@ -127,7 +227,35 @@ th{color:#ffd700;background:#1b0d2e;position:sticky;top:0}
 
 
 
-<div style="text-align:center;margin:12px 0 14px"></div><div id="sssjlActionBox">
+<div style="text-align:center;margin:12px 0 14px"></div><div id="extraCalcBox">
+  <div class="calc-tabs">
+    <button type="button" class="c-tab active" id="tabChit" onclick="switchExtraTab('chit')">&#128176; Gold Chit (11+1)</button>
+    <button type="button" class="c-tab" id="tabOld" onclick="switchExtraTab('old')">&#9878; Old Gold Exchange</button>
+    <button type="button" class="c-tab" id="tabAlert" onclick="enableRateAlerts()">&#128276; Rate Alerts</button>
+  </div>
+  <div id="panelChit">
+    <div class="ec-grid">
+      <input type="number" id="chitMonthly" class="ec-input" value="5000" min="500" step="500" oninput="calcChit()" placeholder="Monthly ₹">
+      <select id="chitMonths" class="ec-select" onchange="calcChit()">
+        <option value="12">11 + 1 Months (Bonus)</option>
+        <option value="11">11 Months Plan</option>
+      </select>
+    </div>
+    <div id="chitResult" class="ec-res">Total: ₹60,000 | Est. 22K Gold: 5.128g</div>
+  </div>
+  <div id="panelOld" style="display:none">
+    <div class="ec-grid">
+      <input type="number" id="oldGrams" class="ec-input" value="8" min="0.1" step="0.1" oninput="calcOldGold()" placeholder="Weight (g)">
+      <select id="oldPurity" class="ec-select" onchange="calcOldGold()">
+        <option value="1.0">22K / 916 KDM (100%)</option>
+        <option value="0.92">22K Non-KDM (92%)</option>
+        <option value="0.75">18K Gold (75%)</option>
+      </select>
+    </div>
+    <div id="oldResult" class="ec-res">Est. Exchange Value: ₹93,600</div>
+  </div>
+</div><!-- END EXTRA CALC -->
+<div id="sssjlActionBox">
   <button type="button" onclick="shareLiveRateNow()" class="u-btn btn-wa-u">&#128242; Share Rate on WhatsApp</button>
   <a href="install.html?view=1" class="u-btn btn-qr-u">&#128241; QR Code / App Share</a>
   <button type="button" onclick="openMR()" class="u-btn btn-mr-u">&#128202; MULTI RATE</button>
@@ -200,6 +328,119 @@ function shareLiveRateNow() {
     window.open("https://whatsapp.com" + enc, "_blank");
   }, 600);
 }
+</script>
+<script id="sssjlUpgradeJS">
+var isTamil = false;
+
+function getLive22K() {
+  var txt = document.body.innerText || "";
+  var m = txt.match(/22K Gold \(1g\)\s*₹([0-9,.]+)/i) || txt.match(/22K தங்கம் \(1g\)\s*₹([0-9,.]+)/i);
+  if (m) return parseFloat(m[1].replace(/,/g, "")) || 11700;
+  return 11700;
+}
+
+function switchExtraTab(t) {
+  document.getElementById("tabChit").classList.toggle("active", t === "chit");
+  document.getElementById("tabOld").classList.toggle("active", t === "old");
+  document.getElementById("panelChit").style.display = (t === "chit") ? "block" : "none";
+  document.getElementById("panelOld").style.display = (t === "old") ? "block" : "none";
+  if (t === "chit") calcChit();
+  if (t === "old") calcOldGold();
+}
+
+function calcChit() {
+  var m = parseFloat(document.getElementById("chitMonthly").value) || 0;
+  var mult = parseInt(document.getElementById("chitMonths").value) || 12;
+  var total = m * mult;
+  var gRate = getLive22K();
+  var grams = gRate > 0 ? (total / gRate).toFixed(3) : "0.000";
+  document.getElementById("chitResult").innerText = (isTamil ? "மொத்த மதிப்பு: ₹" : "Total Value: ₹") + total.toLocaleString("en-IN") + (isTamil ? " | 22K தங்கம்: " : " | Est. 22K Gold: ") + grams + "g";
+}
+
+function calcOldGold() {
+  var w = parseFloat(document.getElementById("oldGrams").value) || 0;
+  var p = parseFloat(document.getElementById("oldPurity").value) || 1.0;
+  var gRate = getLive22K();
+  var val = Math.round(w * gRate * p);
+  document.getElementById("oldResult").innerText = (isTamil ? "பழைய தங்கம் மதிப்பு: ₹" : "Est. Exchange Value: ₹") + val.toLocaleString("en-IN");
+}
+
+function toggleLang() {
+  isTamil = !isTamil;
+  var btn = document.getElementById("langToggleBtn");
+  btn.innerText = isTamil ? "English / தமிழ்" : "தமிழ் / EN";
+  var map = isTamil ? {
+    "22K Gold (1g)": "22K தங்கம் (1g)",
+    "22K Gold (8g)": "22K தங்கம் (8g)",
+    "Silver (1g)": "வெள்ளி (1g)",
+    "Platinum (1g)": "பிளாட்டினம் (1g)",
+    "GOLD / SILVER CALCULATOR": "தங்கம் / வெள்ளி கால்குலேட்டர்",
+    "FULL RATE HISTORY": "முந்தைய விலை விவரம்",
+    "RATE UPDATED": "விலை புதுப்பிக்கப்பட்டது"
+  } : {
+    "22K தங்கம் (1g)": "22K Gold (1g)",
+    "22K தங்கம் (8g)": "22K Gold (8g)",
+    "வெள்ளி (1g)": "Silver (1g)",
+    "பிளாட்டினம் (1g)": "Platinum (1g)",
+    "தங்கம் / வெள்ளி கால்குலேட்டர்": "GOLD / SILVER CALCULATOR",
+    "முந்தைய விலை விவரம்": "FULL RATE HISTORY",
+    "விலை புதுப்பிக்கப்பட்டது": "RATE UPDATED"
+  };
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+  var node;
+  while ((node = walker.nextNode())) {
+    var t = node.nodeValue.trim();
+    if (map[t]) node.nodeValue = node.nodeValue.replace(t, map[t]);
+  }
+  calcChit();
+  calcOldGold();
+}
+
+function showToast(msg) {
+  var t = document.getElementById("rateAlertToast");
+  t.innerText = msg;
+  t.style.display = "block";
+  setTimeout(function() { t.style.display = "none"; }, 4500);
+}
+
+function enableRateAlerts() {
+  if ("Notification" in window) {
+    Notification.requestPermission().then(function(perm) {
+      if (perm === "granted") {
+        localStorage.setItem("sssjl_alerts_on", "1");
+        showToast("🔔 Rate Drop & Update Alerts Enabled!");
+        new Notification("SSSJL Live Bullion Rate", { body: "You will now receive instant Gold & Silver rate alerts!", icon: "icon.png" });
+      } else {
+        showToast("🔔 In-App Rate Alerts Active!");
+      }
+    });
+  } else {
+    showToast("🔔 In-App Rate Alerts Active!");
+  }
+}
+
+window.addEventListener("load", function() {
+  calcChit();
+  calcOldGold();
+  // Sync Platinum rate from Multi-Rate text if available
+  var mrTxt = document.body.innerText || "";
+  var pm = mrTxt.match(/PLATINUM[^0-9]*([0-9,.]+)/i);
+  if (pm && document.getElementById("platRateVal")) {
+    document.getElementById("platRateVal").innerText = "₹" + pm[1];
+  }
+  // Check rate drop vs last visit
+  var cur22 = getLive22K();
+  var prev22 = parseFloat(localStorage.getItem("sssjl_last_22k") || "0");
+  if (prev22 > 0 && cur22 !== prev22) {
+    var diff = cur22 - prev22;
+    var msg = diff < 0 ? ("📉 Gold Rate Dropped by ₹" + Math.abs(diff) + "/g! Now ₹" + cur22) : ("📈 Gold Rate Updated: ₹" + cur22 + "/g");
+    showToast(msg);
+    if ("Notification" in window && Notification.permission === "granted") {
+      new Notification("SSSJL Bullion Rate Alert", { body: msg, icon: "icon.png" });
+    }
+  }
+  localStorage.setItem("sssjl_last_22k", String(cur22));
+});
 </script>
 </body>
 </html>
