@@ -193,7 +193,7 @@ th{color:#ffd700;background:#1b0d2e;position:sticky;top:0}
 <div class="card">
 <div class="row"><span>22K Gold (1g)</span><span style='color:#ffd700'>₹11,700.00</span><span style='color:#f87171'>-₹10 ▼</span></div>
 <div class="row"><span>22K Gold (8g)</span><span style='color:#ffd700'>₹93,600.00</span><span style='color:#f87171'>-₹80 ▼</span></div>
-<div class="row"><span>Platinum (1g)</span><span style='color:#ffd700'><span id="platRateVal">₹5,290.00</span></span><span style='color:#f87171'><span id="platDiffVal">₹0 —</span></span></div>
+<div class="row"><span>Platinum (1g)</span><span style='color:#ffd700'><span id="platRateVal">₹5,290.00</span></span><span style='color:#f87171'><span id="platDiffVal">₹0 =</span></span></div>
 <div class="row"><span>Silver (1g)</span><span style='color:#e5e7eb'>₹165.00</span><span style='color:#f87171'>-₹5 ▼</span></div>
 
 </div>
@@ -478,7 +478,7 @@ function updatePlatDiffDisplay(newRate) {
       diffEl.innerText = savedDiff;
       diffEl.style.color = savedDiff.indexOf("+") === 0 ? "#25D366" : (savedDiff.indexOf("-") === 0 ? "#ff5252" : "#9e9e9e");
     } else {
-      diffEl.innerText = "₹0 —";
+      diffEl.innerText = "₹0 =";
       diffEl.style.color = "#9e9e9e";
     }
   }
