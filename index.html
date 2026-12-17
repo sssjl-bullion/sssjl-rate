@@ -428,6 +428,38 @@ window.addEventListener("load", function() {
   if (m) localStorage.setItem("sssjl_live_22k", m[1].replace(/,/g, ""));
 });
 </script>
+<script id="livePlatinumAPI">
+async function fetchLivePlatinumINR() {
+  try {
+    const [xptRes, fxRes] = await Promise.all([
+      fetch("https://gold-api.com"),
+      fetch("https://er-api.com")
+    ]);
+    const xptData = await xptRes.json();
+    const fxData = await fxRes.json();
+    const usdPerOz = parseFloat(xptData.price);
+    const inrPerUsd = parseFloat(fxData.rates && fxData.rates.INR);
+    if (usdPerOz > 0 && inrPerUsd > 0) {
+      // 1 Troy Ounce = 31.1034768 grams
+      const inrPerGram = Math.round((usdPerOz * inrPerUsd) / 31.1034768);
+      const formatted = "₹" + inrPerGram.toLocaleString("en-IN") + ".00";
+      const el = document.getElementById("platRateVal");
+      if (el) el.innerText = formatted;
+      const diffEl = document.getElementById("platDiffVal");
+      if (diffEl) diffEl.innerText = "LIVE API";
+
+      // Also sync inside Multi-Rate text if present
+      document.body.innerHTML = document.body.innerHTML.replace(
+        /(PLATINUM\s*\(1g\)\s*:\s*)₹?[0-9,.]+/i,
+        "$1" + formatted
+      );
+    }
+  } catch (e) {
+    console.log("Platinum API fallback active");
+  }
+}
+window.addEventListener("load", fetchLivePlatinumINR);
+</script>
 </body>
 </html>
 
