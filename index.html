@@ -228,31 +228,10 @@ th{color:#ffd700;background:#1b0d2e;position:sticky;top:0}
 
 
 <div style="text-align:center;margin:12px 0 14px"></div><div id="extraCalcBox">
-  <div class="calc-tabs">
-    <button type="button" class="c-tab active" id="tabChit" onclick="switchExtraTab('chit')">&#128176; Gold Chit (11+1)</button>
-    <button type="button" class="c-tab" id="tabOld" onclick="switchExtraTab('old')">&#9878; Old Gold Exchange</button>
-    <button type="button" class="c-tab" id="tabAlert" onclick="enableRateAlerts()">&#128276; Rate Alerts</button>
-  </div>
-  <div id="panelChit">
-    <div class="ec-grid">
-      <input type="number" id="chitMonthly" class="ec-input" value="5000" min="500" step="500" oninput="calcChit()" placeholder="Monthly ₹">
-      <select id="chitMonths" class="ec-select" onchange="calcChit()">
-        <option value="12">11 + 1 Months (Bonus)</option>
-        <option value="11">11 Months Plan</option>
-      </select>
-    </div>
-    <div id="chitResult" class="ec-res">Total: ₹60,000 | Est. 22K Gold: 5.128g</div>
-  </div>
-  <div id="panelOld" style="display:none">
-    <div class="ec-grid">
-      <input type="number" id="oldGrams" class="ec-input" value="8" min="0.1" step="0.1" oninput="calcOldGold()" placeholder="Weight (g)">
-      <select id="oldPurity" class="ec-select" onchange="calcOldGold()">
-        <option value="1.0">22K / 916 KDM (100%)</option>
-        <option value="0.92">22K Non-KDM (92%)</option>
-        <option value="0.75">18K Gold (75%)</option>
-      </select>
-    </div>
-    <div id="oldResult" class="ec-res">Est. Exchange Value: ₹93,600</div>
+  <div class="calc-tabs" style="margin-bottom:0">
+    <a href="chit.html" class="c-tab active" style="text-decoration:none;display:flex;align-items:center;justify-content:center;padding:9px 4px">&#128176; Gold Chit (11+1)</a>
+    <a href="oldgold.html" class="c-tab active" style="text-decoration:none;display:flex;align-items:center;justify-content:center;padding:9px 4px">&#9878; Old Gold Exchange</a>
+    <button type="button" class="c-tab" id="tabAlert" onclick="enableRateAlerts()" style="padding:9px 4px">&#128276; Rate Alerts</button>
   </div>
 </div><!-- END EXTRA CALC -->
 <div id="sssjlActionBox">
@@ -440,6 +419,13 @@ window.addEventListener("load", function() {
     }
   }
   localStorage.setItem("sssjl_last_22k", String(cur22));
+});
+</script>
+<script>
+window.addEventListener("load", function() {
+  var txt = document.body.innerText || "";
+  var m = txt.match(/22K Gold \(1g\)\s*₹([0-9,.]+)/i) || txt.match(/22K தங்கம் \(1g\)\s*₹([0-9,.]+)/i);
+  if (m) localStorage.setItem("sssjl_live_22k", m[1].replace(/,/g, ""));
 });
 </script>
 </body>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SSSJL Old Gold Exchange Calculator</title>
+<link rel="icon" href="icon.png">
+<style>
+body{
+  background-color: #160b24;
+  background-image: linear-gradient(rgba(13, 6, 23, 0.45), rgba(13, 6, 23, 0.55)), url('bg.png');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-attachment: fixed;
+  background-size: 100% 100%;
+  font-family:'Segoe UI',sans-serif;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:15px;margin:0;color:#fff
+}
+.box{background:rgba(22, 11, 36, 0.88);backdrop-filter:blur(4px);border:2px solid #d4af37;border-radius:12px;width:100%;max-width:420px;padding:18px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,0.85)}
+.card{background:rgba(35, 18, 56, 0.90);border:1px solid #4c2875;border-radius:8px;padding:10px;margin:12px 0}
+.row{display:flex;justify-content:space-between;padding:8px 5px;border-bottom:1px solid #381c59;font-weight:bold;font-size:14px}
+.row:last-child{border:none}
+.dot{color:#ff3b30;animation:b 1s infinite}@keyframes b{50%{opacity:0}}
+.calc-grid{display:grid;grid-template-columns:1.3fr 1fr 0.9fr 0.8fr;gap:5px;margin-top:8px;text-align:left}
+.lbl{font-size:10px;color:#d4af37;font-weight:bold;margin-bottom:3px;display:block;text-align:center}
+input,select{background:#160b24;color:#fff;border:1px solid #d4af37;padding:7px 4px;border-radius:6px;font-weight:bold;width:100%;box-sizing:border-box;outline:none;font-size:12px;text-align:center}
+.gst-box{background:#1b0d2e;color:#a7f3d0;border:1px solid #3b205c;padding:7px 4px;border-radius:6px;font-weight:bold;font-size:12px;text-align:center}
+.brk-box{display:none;background:#160b24;border:1px solid #d4af37;border-radius:8px;padding:10px;margin-top:10px}
+.brk-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;border-bottom:1px solid #381c59;padding-bottom:8px;margin-bottom:8px}
+.brk-lbl{font-size:11px;color:#b8a9c9;font-weight:bold}
+.brk-val{font-size:13px;color:#fff;font-weight:bold;margin-top:3px}
+.tot-val{font-size:16px;font-weight:bold;color:#ffd700}
+.sbox{display:flex;gap:6px;margin-top:8px}
+.sbtn{background:#d4af37;color:#160b24;border:none;padding:8px 14px;border-radius:6px;font-weight:bold;cursor:pointer;white-space:nowrap}
+.sbtn:hover{background:#ffd700}
+.wa-btn{display:block;background:#25D366;color:#000;text-decoration:none;font-weight:bold;padding:10px;border-radius:8px;margin:12px 0;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+th,td{padding:7px 4px;border-bottom:1px solid #381c59;text-align:center}
+th{color:#ffd700;background:#1b0d2e;position:sticky;top:0}
+</style>
+<style id="hideScrollCSS">html,body,*{scrollbar-width:none !important;-ms-overflow-style:none !important}html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none !important;width:0 !important;height:0 !important}</style>
+<style id="uniformBtnBoxCSS">
+#sssjlActionBox {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr 1fr !important;
+  gap: 8px !important;
+  background: rgba(26, 11, 46, 0.92) !important;
+  border: 1.5px solid #d4af37 !important;
+  border-radius: 12px !important;
+  padding: 10px !important;
+  margin: 12px auto !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+#sssjlActionBox .u-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  width: 100% !important;
+  height: 46px !important;
+  margin: 0 !important;
+  padding: 4px 6px !important;
+  border-radius: 8px !important;
+  font-size: 11px !important;
+  font-weight: bold !important;
+  line-height: 1.2 !important;
+  text-decoration: none !important;
+  box-sizing: border-box !important;
+  cursor: pointer !important;
+}
+#sssjlActionBox .btn-wa-u {
+  background: linear-gradient(135deg, #25D366, #128C7E) !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+#sssjlActionBox .btn-qr-u {
+  background: #2b1347 !important;
+  color: #ffd700 !important;
+  border: 1px solid #d4af37 !important;
+}
+#sssjlActionBox .btn-mr-u {
+  background: linear-gradient(135deg, #ffd700, #d4af37) !important;
+  color: #160b24 !important;
+  border: none !important;
+}
+</style>
+<style id="sssjlUpgradeCSS">
+#langToggleWrap {
+  position: fixed;
+  top: 10px;
+  right: 12px;
+  z-index: 99999;
+}
+#langToggleBtn {
+  background: linear-gradient(135deg, #ffd700, #d4af37);
+  color: #160b24;
+  border: 1.5px solid #fff;
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+}
+.calc-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.c-tab {
+  background: #2b1347;
+  color: #ffd700;
+  border: 1px solid #4a2574;
+  border-radius: 6px;
+  padding: 6px 4px;
+  font-size: 10.5px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.c-tab.active {
+  background: linear-gradient(135deg, #ffd700, #d4af37);
+  color: #160b24;
+  border-color: #ffd700;
+}
+#extraCalcBox {
+  background: rgba(43, 19, 71, 0.65);
+  border: 1px solid #4a2574;
+  border-radius: 10px;
+  padding: 10px;
+  margin-top: 8px;
+}
+.ec-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.ec-input, .ec-select {
+  width: 100%;
+  background: #160b24;
+  color: #ffd700;
+  border: 1px solid #d4af37;
+  border-radius: 6px;
+  padding: 6px;
+  font-size: 12px;
+  font-weight: bold;
+  text-align: center;
+  box-sizing: border-box;
+}
+.ec-res {
+  background: #160b24;
+  border: 1px dashed #d4af37;
+  border-radius: 6px;
+  padding: 7px;
+  color: #25D366;
+  font-size: 12px;
+  font-weight: bold;
+  text-align: center;
+}
+#rateAlertToast {
+  display: none;
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #1a0b2e, #2b1347);
+  color: #ffd700;
+  border: 2px solid #ffd700;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: bold;
+  z-index: 999999;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.8);
+  text-align: center;
+  max-width: 90%;
+}
+</style>
+<style>
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;color:#fff}
+.p-card{width:100%;max-width:420px;margin:0 auto;background:rgba(26,11,46,.95);border:2px solid #d4af37;border-radius:16px;padding:22px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.8)}
+.p-logo{width:60px;height:60px;border-radius:50%;border:2px solid #ffd700;margin-bottom:8px}
+.p-title{color:#ffd700;font-weight:bold;font-size:15px}
+.p-sub{color:#e0c3fc;font-size:12px;margin-bottom:16px}
+.fld-lbl{text-align:left;color:#ffd700;font-size:12px;font-weight:bold;margin:10px 0 5px}
+.fld-inp,.fld-sel{width:100%;background:#160b24;color:#ffd700;border:1.5px solid #d4af37;border-radius:10px;padding:12px;font-size:16px;font-weight:bold;text-align:center;box-sizing:border-box}
+.res-box{background:rgba(43,19,71,.85);border:1.5px solid #ffd700;border-radius:12px;padding:14px;margin:16px 0}
+.res-row{display:flex;justify-content:space-between;font-size:13px;color:#e0c3fc;margin-bottom:6px}
+.res-big{color:#25D366;font-size:19px;font-weight:bold;margin-top:8px;border-top:1px dashed #d4af37;padding-top:8px}
+.back-btn{display:block;width:100%;background:linear-gradient(135deg,#ffd700,#d4af37);color:#160b24;font-weight:bold;text-decoration:none;padding:12px;border-radius:10px;font-size:14px;box-sizing:border-box}
+</style>
+</head>
+<body>
+<div class="p-card">
+  <img src="icon.png" class="p-logo" alt="Logo">
+  <div class="p-title">SARAVANA STORES ( JEWEL ) SUPER LIMITED</div>
+  <div class="p-sub">&#9878; OLD GOLD EXCHANGE CALCULATOR</div>
+
+  <div class="fld-lbl">Old Gold Net Weight (Grams)</div>
+  <input type="number" id="oGrams" class="fld-inp" value="8" min="0.1" step="0.1" oninput="runOldCalc()" placeholder="Enter Weight in Grams">
+
+  <div class="fld-lbl">Select Gold Purity</div>
+  <select id="oPurity" class="fld-sel" onchange="runOldCalc()">
+    <option value="1.0">22K / 916 HUID KDM (100% Rate)</option>
+    <option value="0.92">22K Non-KDM / Old Seal (92%)</option>
+    <option value="0.75">18K Gold Jewellery (75%)</option>
+  </select>
+
+  <div class="res-box">
+    <div class="res-row"><span>Today's 22K Gold (1g):</span><b id="oRate" style="color:#ffd700">₹11,700</b></div>
+    <div class="res-row"><span>Net Weight:</span><b id="oWt">8.000 g</b></div>
+    <div class="res-big" id="oVal">Est. Exchange Value: ₹93,600</div>
+  </div>
+
+  <a href="index.html" class="back-btn">&larr; Back to Live Rate</a>
+</div>
+<script>
+function runOldCalc() {
+  var rate = parseFloat(localStorage.getItem("sssjl_live_22k") || "11700") || 11700;
+  var wt = parseFloat(document.getElementById("oGrams").value) || 0;
+  var pur = parseFloat(document.getElementById("oPurity").value) || 1.0;
+  var val = Math.round(rate * wt * pur);
+  document.getElementById("oRate").innerText = "₹" + rate.toLocaleString("en-IN");
+  document.getElementById("oWt").innerText = wt.toFixed(3) + " g";
+  document.getElementById("oVal").innerText = "Est. Exchange Value: ₹" + val.toLocaleString("en-IN");
+}
+window.addEventListener("DOMContentLoaded", runOldCalc);
+</script>
+</body>
+</html>
