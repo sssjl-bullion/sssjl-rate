@@ -480,7 +480,7 @@ function updatePlatDiffDisplay(newRate) {
   localStorage.setItem("sssjl_prev_plat", String(newRate));
 }
 </script>
-</body>
+<script>let dp;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;let b=document.createElement("button");b.innerText="📲 INSTALL APP";b.style="position:fixed;bottom:14px;right:14px;z-index:99999;background:linear-gradient(135deg,#ffd700,#d4af37);color:#160b24;font-weight:bold;border:2px solid #fff;padding:10px 16px;border-radius:30px;box-shadow:0 4px 15px rgba(0,0,0,.6);cursor:pointer;font-size:13px";b.onclick=()=>{dp.prompt();b.remove()};document.body.appendChild(b)});</script></body>
 </html>
 
 
