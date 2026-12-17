@@ -43,6 +43,7 @@ th{color:#ffd700;background:#1b0d2e;position:sticky;top:0}
 <img src="icon.png" style="width:62px;height:62px;border-radius:50%;border:2px solid #d4af37;margin-bottom:6px">
 <div style="color:#ffd700;font-weight:bold;font-size:15px">SARAVANA STORES ( JEWEL ) SUPER LIMITED</div>
 <div style="color:#b8a9c9;font-size:11px;margin-top:4px">Updated: 17-12-2026 10:19 AM</div>
+<div id="rateUpdatedTag" style="color:#ffd700; font-size:11px; font-weight:bold; letter-spacing:1px; margin-top:3px;">RATE UPDATED</div>
 
 <div class="card">
 <div class="row"><span>22K Gold (1g)</span><span style='color:#ffd700'>₹11,700.00</span><span style='color:#f87171'>-₹10 ▼</span></div>
@@ -113,7 +114,7 @@ th{color:#ffd700;background:#1b0d2e;position:sticky;top:0}
 </div>
 
 <div style="color:#d4af37;font-size:12px;font-weight:bold;margin-top:8px">SSSJL <span class="dot">● LIVE</span> BULLION RATE</div>
-<div style="color:#b8a9c9;font-size:10px;margin-top:8px;line-height:1.4">T. Nagar � Purasawalkam � Chromepet � Porur � Madurai � Coimbatore<br>Customer Care: 044-2434 5555</div>
+<div style="color:#b8a9c9;font-size:10px;margin-top:8px;line-height:1.4">T. Nagar - Purasawalkam - Chromepet - Porur - Madurai - Coimbatore<br>Customer Care: 044-2434 5555</div>
 </div>
 <script>
 function calc(){let wEl=document.getElementById("w");let mEl=document.getElementById("m");let vaEl=document.getElementById("va");let brk=document.getElementById("brk");let r=parseFloat(mEl.value)||0;let w=parseFloat(wEl.value)||0;let vaP=parseFloat(vaEl.value)||0;sessionStorage.setItem("cw",wEl.value);sessionStorage.setItem("cm",mEl.selectedIndex);sessionStorage.setItem("cva",vaEl.selectedIndex);if(w<=0){brk.style.setProperty("display","none","important");return;}brk.style.setProperty("display","block","important");let base=r*w;let vaAmt=base*(vaP/100);let gstAmt=(base+vaAmt)*0.03;let tot=base+vaAmt+gstAmt;document.getElementById("lbl_g").innerText=w+"g Rate";document.getElementById("val_g").innerText="₹"+Math.round(base).toLocaleString("en-IN");document.getElementById("lbl_va").innerText="V.A ("+vaP+"%)";document.getElementById("val_va").innerText="₹"+Math.round(vaAmt).toLocaleString("en-IN");document.getElementById("val_gst").innerText="₹"+Math.round(gstAmt).toLocaleString("en-IN");document.getElementById("out").innerText="Grand Total: ₹"+Math.round(tot).toLocaleString("en-IN");}window.addEventListener("DOMContentLoaded",function(){let sw=sessionStorage.getItem("cw");if(sw){document.getElementById("w").value=sw;document.getElementById("m").selectedIndex=sessionStorage.getItem("cm")||0;document.getElementById("va").selectedIndex=sessionStorage.getItem("cva")||10;calc();}});
