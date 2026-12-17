@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#d4af37"><title>SSSJL Live Bullion Rate</title>
+<style>
+body{
+  background-color: #160b24;
+  background-image: linear-gradient(rgba(13, 6, 23, 0.45), rgba(13, 6, 23, 0.55)), url('bg.png');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-attachment: fixed;
+  background-size: 100% 100%;
+  font-family:'Segoe UI',sans-serif;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:15px;margin:0;color:#fff
+}
+.box{background:rgba(22, 11, 36, 0.88);backdrop-filter:blur(4px);border:2px solid #d4af37;border-radius:12px;width:100%;max-width:420px;padding:18px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,0.85)}
+.card{background:rgba(35, 18, 56, 0.90);border:1px solid #4c2875;border-radius:8px;padding:10px;margin:12px 0}
+.row{display:flex;justify-content:space-between;padding:8px 5px;border-bottom:1px solid #381c59;font-weight:bold;font-size:14px}
+.row:last-child{border:none}
+.dot{color:#ff3b30;animation:b 1s infinite}@keyframes b{50%{opacity:0}}
+.calc-grid{display:grid;grid-template-columns:1.3fr 1fr 0.9fr 0.8fr;gap:5px;margin-top:8px;text-align:left}
+.lbl{font-size:10px;color:#d4af37;font-weight:bold;margin-bottom:3px;display:block;text-align:center}
+input,select{background:#160b24;color:#fff;border:1px solid #d4af37;padding:7px 4px;border-radius:6px;font-weight:bold;width:100%;box-sizing:border-box;outline:none;font-size:12px;text-align:center}
+.gst-box{background:#1b0d2e;color:#a7f3d0;border:1px solid #3b205c;padding:7px 4px;border-radius:6px;font-weight:bold;font-size:12px;text-align:center}
+.brk-box{display:none;background:#160b24;border:1px solid #d4af37;border-radius:8px;padding:10px;margin-top:10px}
+.brk-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;border-bottom:1px solid #381c59;padding-bottom:8px;margin-bottom:8px}
+.brk-lbl{font-size:11px;color:#b8a9c9;font-weight:bold}
+.brk-val{font-size:13px;color:#fff;font-weight:bold;margin-top:3px}
+.tot-val{font-size:16px;font-weight:bold;color:#ffd700}
+.sbox{display:flex;gap:6px;margin-top:8px}
+.sbtn{background:#d4af37;color:#160b24;border:none;padding:8px 14px;border-radius:6px;font-weight:bold;cursor:pointer;white-space:nowrap}
+.sbtn:hover{background:#ffd700}
+.wa-btn{display:block;background:#25D366;color:#000;text-decoration:none;font-weight:bold;padding:10px;border-radius:8px;margin:12px 0;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+th,td{padding:7px 4px;border-bottom:1px solid #381c59;text-align:center}
+th{color:#ffd700;background:#1b0d2e;position:sticky;top:0}
+</style>
+
+
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script><script src="alerts.js?v=1" defer></script><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SSSJL Rate"><link rel="apple-touch-icon" href="icon.png">
+<style id="hideScrollCSS">html,body,*{scrollbar-width:none !important;-ms-overflow-style:none !important}html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none !important;width:0 !important;height:0 !important}</style>
+</head>
+<body>
+<div class="box">
+<img src="icon.png" style="width:62px;height:62px;border-radius:50%;border:2px solid #d4af37;margin-bottom:6px">
+<div style="color:#ffd700;font-weight:bold;font-size:15px">SARAVANA STORES ( JEWEL ) SUPER LIMITED</div>
+<div style="color:#b8a9c9;font-size:11px;margin-top:4px">17-12-2026 11:32 AM</div>
+<div id="rateUpdatedTag" style="color:#ffd700; font-size:11px; font-weight:bold; letter-spacing:1px; margin-top:3px;">RATE UPDATED</div>
+
+<div class="card">
+<div class="row"><span>22K Gold (1g)</span><span style='color:#ffd700'>₹11,700.00</span><span style='color:#f87171'>-₹10 ▼</span></div>
+<div class="row"><span>22K Gold (8g)</span><span style='color:#ffd700'>₹93,600.00</span><span style='color:#f87171'>-₹80 ▼</span></div>
+<div class="row"><span>Silver (1g)</span><span style='color:#e5e7eb'>₹165.00</span><span style='color:#f87171'>-₹5 ▼</span></div>
+</div>
+
+<div class="card">
+<div style="color:#d4af37;font-size:12px;font-weight:bold">GOLD / SILVER CALCULATOR</div>
+<div class="calc-grid">
+  <div><span class="lbl">METAL</span><select id="m" onchange="calc()"><option value="11700.0">22K Gold</option><option value="165.0">Silver</option></select></div>
+  <div><span class="lbl">GRAM</span><input type="number" id="w" placeholder="e.g. 5" oninput="calc()"></div>
+  <div><span class="lbl">V.A %</span><select id="va" onchange="calc()"><option value='1' >1%</option><option value='2' >2%</option><option value='3' >3%</option><option value='4' >4%</option><option value='5' >5%</option><option value='6' >6%</option><option value='7' >7%</option><option value='8' >8%</option><option value='9' >9%</option><option value='10' >10%</option><option value='11' selected>11%</option><option value='12' >12%</option><option value='13' >13%</option><option value='14' >14%</option><option value='15' >15%</option><option value='16' >16%</option><option value='17' >17%</option><option value='18' >18%</option><option value='19' >19%</option><option value='20' >20%</option><option value='21' >21%</option><option value='22' >22%</option><option value='23' >23%</option><option value='24' >24%</option><option value='25' >25%</option></select></div>
+  <div><span class="lbl">GST 3%</span><div class="gst-box">3%</div></div>
+</div>
+
+<div class="brk-box" id="brk">
+  <div class="brk-grid">
+    <div><div class="brk-lbl" id="lbl_g">0g Rate</div><div class="brk-val" id="val_g">₹0</div></div>
+    <div><div class="brk-lbl" id="lbl_va">V.A (11%)</div><div class="brk-val" id="val_va">₹0</div></div>
+    <div><div class="brk-lbl">GST (3%)</div><div class="brk-val" id="val_gst">₹0</div></div>
+  </div>
+  <div class="tot-val" id="out">Grand Total: ₹0</div>
+</div>
+</div>
+
+<a class="wa-btn" href="https://wa.me/?text=%2ASARAVANA%20STORES%20%28JEWEL%29%20SUPER%20LIMITED%2A%0ALive%20Bullion%20Rate%20%2812-12-2026%2009%3A48%20AM%29%0A%0A%E2%80%A2%2022K%20Gold%20%281g%29%3A%20%E2%82%B911%2C865.00%20%28%2B%E2%82%B985%20%E2%96%B2%29%0A%E2%80%A2%2022K%20Gold%20%288g%29%3A%20%E2%82%B994%2C920.00%0A%E2%80%A2%20Silver%20%281g%29%3A%20%E2%82%B9170.00%20%28%E2%82%B90%29%0A%0ALive%20Link%3A%20https%3A//sssjl-bullion.github.io/sssjl-rate/">&#128242; Share Rate on WhatsApp</a><a class="wa-btn" style="background:#d4af37;color:#160b24" href="install.html">&#128241; QR Code / App Share</a>
+
+
+<div class="card">
+
+
+
+<div style="text-align:center;margin:12px 0 14px"><button type="button" onclick="openMR()" style="background:linear-gradient(135deg,#d4af37,#ffd700);color:#160b24;font-weight:bold;border:none;padding:10px 26px;border-radius:8px;font-size:14px;cursor:pointer;box-shadow:0 3px 10px rgba(212,175,55,.4)">&#128202; MULTI RATE</button></div><div style="color:#d4af37;font-size:12px;font-weight:bold">FULL RATE HISTORY</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="sbox">
+<input type="text" id="srch" maxlength="10" placeholder="DDMMYYYY (e.g. 13122026)" oninput="fmtDate(this)">
+<button class="sbtn" onclick="filterHist()">Search</button>
+</div>
+<div style="max-height:220px;overflow-y:auto">
+<table id="htbl"><tr><th>Date & Time</th><th>22K Gold</th><th>Silver</th></tr><tr><td>16-12-2026 10:02 AM</td><td style='color:#ffd700'>₹11,710</td><td style='color:#e5e7eb'>₹165.00</td></tr><tr><td>15-12-2026 09:58 AM</td><td style='color:#ffd700'>₹11,725</td><td style='color:#e5e7eb'>₹165.00</td></tr><tr><td>14-12-2026 10:11 AM</td><td style='color:#ffd700'>₹11,775</td><td style='color:#e5e7eb'>₹170.00</td></tr><tr><td>12-12-2026 09:48 AM</td><td style='color:#ffd700'>₹11,865</td><td style='color:#e5e7eb'>₹170.00</td></tr></table>
+</div>
+</div>
+
+<div style="color:#d4af37;font-size:12px;font-weight:bold;margin-top:8px">SSSJL <span class="dot">● LIVE</span> BULLION RATE</div>
+<div style="color:#b8a9c9;font-size:10px;margin-top:8px;line-height:1.4">T. Nagar - Purasawalkam - Chromepet - Porur - Madurai - Coimbatore<br>Customer Care: 044-2434 5555</div>
+</div>
+<script>
+function calc(){let wEl=document.getElementById("w");let mEl=document.getElementById("m");let vaEl=document.getElementById("va");let brk=document.getElementById("brk");let r=parseFloat(mEl.value)||0;let w=parseFloat(wEl.value)||0;let vaP=parseFloat(vaEl.value)||0;sessionStorage.setItem("cw",wEl.value);sessionStorage.setItem("cm",mEl.selectedIndex);sessionStorage.setItem("cva",vaEl.selectedIndex);if(w<=0){brk.style.setProperty("display","none","important");return;}brk.style.setProperty("display","block","important");let base=r*w;let vaAmt=base*(vaP/100);let gstAmt=(base+vaAmt)*0.03;let tot=base+vaAmt+gstAmt;document.getElementById("lbl_g").innerText=w+"g Rate";document.getElementById("val_g").innerText="₹"+Math.round(base).toLocaleString("en-IN");document.getElementById("lbl_va").innerText="V.A ("+vaP+"%)";document.getElementById("val_va").innerText="₹"+Math.round(vaAmt).toLocaleString("en-IN");document.getElementById("val_gst").innerText="₹"+Math.round(gstAmt).toLocaleString("en-IN");document.getElementById("out").innerText="Grand Total: ₹"+Math.round(tot).toLocaleString("en-IN");}window.addEventListener("DOMContentLoaded",function(){let sw=sessionStorage.getItem("cw");if(sw){document.getElementById("w").value=sw;document.getElementById("m").selectedIndex=sessionStorage.getItem("cm")||0;document.getElementById("va").selectedIndex=sessionStorage.getItem("cva")||10;calc();}});
+function fmtDate(el){let v=el.value.replace(/\D/g,"");if(v.length>4)v=v.slice(0,2)+"-"+v.slice(2,4)+"-"+v.slice(4,8);else if(v.length>2)v=v.slice(0,2)+"-"+v.slice(2);el.value=v;if(v==="")filterHist();}
+function filterHist(){const inp=document.getElementById("srch");const tb=document.getElementById("htbl");if(!inp||!tb)return;const q=inp.value.replace(/[^0-9]/g,"");const rows=Array.from(tb.querySelectorAll("tr")).filter(r=>r.querySelector("td"));if(q.length===0){rows.forEach((r,i)=>r.style.display=(i===0)?"":"none");return;}if(q.length!==8){rows.forEach(r=>r.style.display="none");return;}rows.forEach(r=>{const d=r.cells[0].textContent.replace(/[^0-9]/g,"").slice(0,8);r.style.display=(d===q)?"":"none";});}
+window.addEventListener("load",function(){const inp=document.getElementById("srch");if(inp){inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();filterHist();}});}filterHist();});
+</script>
+
+
+<div id="mrPassBox" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.75);z-index:999999;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;font-family:Segoe UI,sans-serif"><div style="width:100%;max-width:340px;background:#1a0b2e;border:2px solid #d4af37;border-radius:14px;padding:20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.8)"><div style="color:#ffd700;font-weight:bold;font-size:15px;margin-bottom:6px">&#128274; ENTER PASSWORD</div><div style="color:#e0c3fc;font-size:12px;margin-bottom:14px">Multi-Rate access-ku password enter pannunga</div><input id="mrPassInp" type="password" placeholder="Password" onkeydown="if(event.key==='Enter')checkMRPass()" style="width:100%;padding:10px;background:#120722;color:#ffd700;border:1px solid #d4af37;border-radius:8px;font-size:15px;text-align:center;box-sizing:border-box;margin-bottom:8px"><div id="mrPassErr" style="color:#ff4d4d;font-size:12px;margin-bottom:10px;display:none">Wrong Password!</div><div style="display:flex;gap:8px"><button type="button" onclick="closeMRPass()" style="flex:1;background:#2b1347;color:#fff;border:1px solid #555;padding:10px;border-radius:8px;cursor:pointer;font-weight:bold">Cancel</button><button type="button" onclick="checkMRPass()" style="flex:1;background:linear-gradient(135deg,#d4af37,#ffd700);color:#160b24;border:none;padding:10px;border-radius:8px;cursor:pointer;font-weight:bold">Unlock</button></div></div></div><div id="mrPage" style="display:none;width:100%;max-width:480px;margin:20px auto;background:rgba(26,11,46,.96);border:2px solid #d4af37;border-radius:16px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.75);box-sizing:border-box;color:#fff;font-family:Segoe UI,sans-serif"><div style="text-align:center;margin-bottom:12px"><img src="icon.png" style="width:54px;height:54px;border-radius:50%;border:2px solid #ffd700;margin-bottom:6px"><div style="color:#ffd700;font-weight:bold;font-size:14px">SARAVANA STORES ( JEWEL ) SUPER LIMITED</div><div style="color:#e0c3fc;font-size:11px;margin-top:2px">MULTI RATE SHARE</div></div><div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #3b205c;border-bottom:1px solid #3b205c;padding:8px 0;margin-bottom:12px"><button type="button" onclick="closeMR()" style="background:#2b1347;color:#ffd700;border:1px solid #d4af37;padding:6px 14px;border-radius:6px;cursor:pointer;font-weight:bold;font-size:13px">&larr; Back to Home</button><span style="color:#ffd700;font-size:12px;font-weight:bold">LIVE MULTI-RATE</span></div><div style="display:flex;gap:10px;margin-bottom:12px;background:rgba(43,19,71,.85);padding:10px;border-radius:10px;border:1px solid #4a2574;text-align:left"><div style="flex:1"><label style="font-size:11px;color:#ffd700;display:block;font-weight:bold">SESSION</label><select id="mrS" onchange="refMR()" style="width:100%;padding:7px;background:#160b24;color:#fff;border:1px solid #d4af37;border-radius:6px;margin-top:4px;font-size:12px"><option value="MORNING RATE">MORNING RATE</option><option value="EVENING RATE">EVENING RATE</option></select></div><div style="flex:1"><label style="font-size:11px;color:#ffd700;display:block;font-weight:bold">PLATINUM</label><input id="mrP" value="5310" oninput="refMR()" style="width:100%;padding:7px;background:#160b24;color:#ffd700;border:1px solid #d4af37;border-radius:6px;margin-top:4px;box-sizing:border-box;font-size:13px;font-weight:bold"></div></div><pre id="mrO" style="width:100%;background:rgba(18,7,34,.92);color:#fff;border:1px solid #d4af37;border-radius:10px;padding:14px;font-family:monospace;font-size:13px;line-height:1.5;box-sizing:border-box;white-space:pre;overflow-x:auto;margin:0;text-align:left;user-select:none"></pre><div style="display:flex;gap:10px;margin-top:14px"><button type="button" onclick="cpMR()" style="flex:1;background:#2b1347;color:#ffd700;font-weight:bold;border:1px solid #d4af37;padding:13px;border-radius:8px;font-size:14px;cursor:pointer">&#128203; Copy</button><button type="button" onclick="waMR()" style="flex:2;background:#25D366;color:#fff;font-weight:bold;border:none;padding:13px;border-radius:8px;font-size:15px;cursor:pointer">&#128242; Share Rate</button></div><div style="text-align:center;margin-top:14px;padding-top:10px;border-top:1px solid #3b205c"><div style="color:#ffd700;font-size:11px;font-weight:bold">SSSJL BULLION RATE</div><div style="color:#e0c3fc;font-size:10px;margin-top:3px">T. Nagar - Purasawalkam - Chromepet - Porur - Madurai - Coimbatore</div></div></div><script>let mrStr="";function toggleHomeCard(show){Array.from(document.body.children).forEach(function(d){if(d.tagName==="DIV"&&d.id!=="mrPage"&&d.id!=="mrPassBox"){d.style.display=show?"":"none"}})}function openMR(){if(sessionStorage.getItem("mrOpen")==="1"){showMRPage();return}document.getElementById("mrPassInp").value="";document.getElementById("mrPassErr").style.display="none";document.getElementById("mrPassBox").style.display="flex";setTimeout(function(){document.getElementById("mrPassInp").focus()},100)}function closeMRPass(){document.getElementById("mrPassBox").style.display="none"}function checkMRPass(){if(document.getElementById("mrPassInp").value==="Super@123"){closeMRPass();showMRPage()}else{document.getElementById("mrPassErr").style.display="block"}}function showMRPage(){sessionStorage.setItem("mrOpen","1");let sp=localStorage.getItem("mrPlat");if(sp)document.getElementById("mrP").value=sp;document.getElementById("mrS").value=new Date().getHours()<15?"MORNING RATE":"EVENING RATE";refMR();toggleHomeCard(false);document.getElementById("mrPage").style.display="block";window.scrollTo(0,0)}function closeMR(){sessionStorage.removeItem("mrOpen");document.getElementById("mrPage").style.display="none";toggleHomeCard(true)}function refMR(){let t=document.body.innerText,g=11700,gd="-",s="165.00",sd="-";let gm=t.match(/22K Gold \(1g\)\s*₹([0-9,.]+)\s*([+-]?₹[0-9,.]+)?/i);if(gm){g=Math.round(parseFloat(gm[1].replace(/,/g,"")));if(gm[2])gd=gm[2].replace(/₹|,/g,"").trim()}let sm=t.match(/Silver \(1g\)\s*₹([0-9,.]+)\s*([+-]?₹[0-9,.]+)?/i);if(sm){s=parseFloat(sm[1].replace(/,/g,"")).toFixed(2);if(sm[2])sd=sm[2].replace(/₹|,/g,"").trim()}let g24=Math.round(g/0.916),g18=Math.round(g24*0.75),p=document.getElementById("mrP").value,ses=document.getElementById("mrS").value;localStorage.setItem("mrPlat",p);let n=new Date(),dt=String(n.getDate()).padStart(2,"0")+"/"+String(n.getMonth()+1).padStart(2,"0")+"/"+n.getFullYear()+", "+(n.getHours()%12||12)+"."+String(n.getMinutes()).padStart(2,"0")+(n.getHours()>=12?"PM":"AM");mrStr=dt+"\n"+ses+"\n\nMARKET RATE 24KT = "+g24+"\nMARKET RATE 22KT = "+g+" ("+gd+")\n  ONE INDIA 22KT = "+g+" ("+gd+")\n       SSSJ 22KT = "+g+"\n\n  GOLD 24KT = "+g24+"\n  GOLD 22KT = "+g+"\n  GOLD 18KT = "+g18+"\n   PLATINUM = "+p+"\n     SILVER = "+s+" ("+sd+")\nSILVER PURE = "+s;document.getElementById("mrO").innerText=mrStr}function cpMR(){navigator.clipboard&&navigator.clipboard.writeText(mrStr).then(function(){alert("Copied!")})}function waMR(){navigator.clipboard&&navigator.clipboard.writeText(mrStr).catch(function(){});if(navigator.share){navigator.share({title:"SSSJL Multi Rate",text:mrStr}).catch(function(){});return}let e=encodeURIComponent(mrStr);location.href="whatsapp://send?text="+e;setTimeout(function(){location.href="https://whatsapp.com"+e},800)}window.addEventListener("DOMContentLoaded",function(){if(sessionStorage.getItem("mrOpen")==="1")showMRPage()});</script></body>
+</html>
+
+
+
+
+
+
+
+
