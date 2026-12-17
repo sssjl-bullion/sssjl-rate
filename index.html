@@ -77,7 +77,7 @@ th{color:#ffd700;background:#1b0d2e;position:sticky;top:0}
 
 <!-- MULTI RATE BUTTON & 3RD PAGE START -->
 <div style="text-align:center; margin-top:10px; margin-bottom:14px;">
-  <button onclick="openMultiRate3rdPage()" style="
+  <button type="button" onclick="openMultiRate3rdPage()" style="
     background: linear-gradient(135deg, #d4af37, #ffd700);
     color: #160b24; font-weight: bold; border: none;
     padding: 10px 24px; border-radius: 8px; font-size: 14px;
@@ -95,17 +95,13 @@ th{color:#ffd700;background:#1b0d2e;position:sticky;top:0}
   <div style="max-width: 480px; margin: 0 auto;">
     <!-- Top Header -->
     <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #3b205c; padding-bottom: 10px; margin-bottom: 14px;">
-      <button onclick="closeMultiRate3rdPage()" style="
+      <button type="button" onclick="closeMultiRate3rdPage()" style="
         background: #231238; color: #ffd700; border: 1px solid #d4af37;
-        padding: 6px 14px; border-radius: 6px; cursor: pointer; font-weight: bold;">
+        padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: bold;">
         ← Back
       </button>
       <span style="color: #ffd700; font-weight: bold; font-size: 15px;">SSSJL MULTI RATE</span>
-      <button onclick="refreshMultiRateFormat()" style="
-        background: #231238; color: #b8a9c9; border: 1px solid #555;
-        padding: 6px 10px; border-radius: 6px; font-size: 12px; cursor: pointer;">
-        ↻ Reset
-      </button>
+      <div style="width: 60px;"></div>
     </div>
 
     <!-- Session, Platinum & Silver Pure Inputs -->
@@ -133,33 +129,36 @@ th{color:#ffd700;background:#1b0d2e;position:sticky;top:0}
       </div>
     </div>
 
-    <!-- Custom Format Textbox (Editable) -->
+    <!-- LOCKED / NON-EDITABLE RATE DISPLAY BOX -->
     <label style="font-size: 12px; color: #b8a9c9; display: block; margin-bottom: 5px;">
-      Custom Format (Neenga type panni edit pannikalam):
+      Today's Multi-Rate (Locked - Edit/Delete Panna Mudiyathu):
     </label>
-    <textarea id="mr_output" rows="15" style="
+    <pre id="mr_output" style="
       width: 100%; background: #231238; color: #ffffff; border: 1px solid #d4af37;
-      border-radius: 8px; padding: 12px; font-family: monospace; font-size: 13px;
-      line-height: 1.45; box-sizing: border-box;"></textarea>
+      border-radius: 8px; padding: 14px; font-family: monospace; font-size: 13px;
+      line-height: 1.5; box-sizing: border-box; white-space: pre-wrap; margin: 0;
+      user-select: none; -webkit-user-select: none;"></pre>
 
     <!-- WhatsApp Share & Copy Buttons -->
-    <div style="display: flex; gap: 10px; margin-top: 12px;">
-      <button onclick="copyMultiRateText()" style="
+    <div style="display: flex; gap: 10px; margin-top: 14px;">
+      <button type="button" onclick="copyMultiRateText()" style="
         flex: 1; background: #231238; color: #ffd700; font-weight: bold;
         border: 1px solid #d4af37; padding: 14px; border-radius: 8px; font-size: 14px; cursor: pointer;">
-        📋 Copy Text
+        📋 Copy
       </button>
-      <button onclick="shareMultiRateWA()" style="
+      <a id="mr_wa_link" href="#" target="_blank" rel="noopener noreferrer" onclick="updateWALink()" style="
         flex: 2; background: #25D366; color: #ffffff; font-weight: bold;
-        border: none; padding: 14px; border-radius: 8px; font-size: 15px;
-        cursor: pointer; box-shadow: 0 4px 12px rgba(37,211,102,0.3);">
+        text-decoration: none; text-align: center; padding: 14px; border-radius: 8px;
+        font-size: 15px; display: inline-block; box-shadow: 0 4px 12px rgba(37,211,102,0.3);">
         📲 Share on WhatsApp
-      </button>
+      </a>
     </div>
   </div>
 </div>
 
 <script>
+  let currentMultiRateString = "";
+
   function extractPageRates() {
     const bodyText = document.body.innerText;
     
@@ -190,6 +189,9 @@ th{color:#ffd700;background:#1b0d2e;position:sticky;top:0}
   }
 
   function openMultiRate3rdPage() {
+    // Remember that 3rd page is open even if website auto-refreshes
+    sessionStorage.setItem("sssjl_mr_is_open", "true");
+
     const savedPlat = localStorage.getItem("sssjl_mr_plat");
     const savedSilPure = localStorage.getItem("sssjl_mr_silpure");
     if (savedPlat) document.getElementById("mr_plat").value = savedPlat;
@@ -203,6 +205,8 @@ th{color:#ffd700;background:#1b0d2e;position:sticky;top:0}
   }
 
   function closeMultiRate3rdPage() {
+    // Close ONLY when user clicks Back button
+    sessionStorage.removeItem("sssjl_mr_is_open");
     document.getElementById("multiRate3rdPage").style.display = "none";
   }
 
@@ -225,7 +229,7 @@ th{color:#ffd700;background:#1b0d2e;position:sticky;top:0}
     h = h % 12 || 12;
     const dtStr = `${dd}/${mm}/${yyyy}, ${h}.${min}${ampm}`;
 
-    const text = `${dtStr}
+    currentMultiRateString = `${dtStr}
 ${session}
 
 MARKET RATE 24KT = ${r.g24}
@@ -240,22 +244,34 @@ MARKET RATE 22KT = ${r.g22} (${r.gDiff})
      SILVER = ${r.sil} (${r.sDiff})
 SILVER PURE = ${silPure}`;
 
-    document.getElementById("mr_output").value = text;
+    document.getElementById("mr_output").innerText = currentMultiRateString;
+    updateWALink();
+  }
+
+  function updateWALink() {
+    const encoded = encodeURIComponent(currentMultiRateString);
+    document.getElementById("mr_wa_link").href = "https://whatsapp.com" + encoded;
   }
 
   function copyMultiRateText() {
-    const box = document.getElementById("mr_output");
-    box.select();
-    document.execCommand("copy");
-    alert("Copied! WhatsApp-la paste pannikalam.");
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(currentMultiRateString).then(() => {
+        alert("Copied! WhatsApp-la paste pannikalam.");
+      });
+    }
   }
 
-  function shareMultiRateWA() {
-    const msg = encodeURIComponent(document.getElementById("mr_output").value);
-    window.open("https://wa.me" + msg, "_blank");
-  }
+  // Keep 3rd page open across auto-reloads until user explicitly clicks Back
+  window.addEventListener("DOMContentLoaded", function() {
+    if (sessionStorage.getItem("sssjl_mr_is_open") === "true") {
+      openMultiRate3rdPage();
+    }
+  });
 </script>
 <!-- MULTI RATE BUTTON & 3RD PAGE END -->
+
+
+
 
 <div class="sbox">
 <input type="text" id="srch" maxlength="10" placeholder="DDMMYYYY (e.g. 13122026)" oninput="fmtDate(this)">
