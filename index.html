@@ -432,8 +432,8 @@ window.addEventListener("load", function() {
 async function fetchLivePlatinumINR() {
   try {
     const [xptRes, fxRes] = await Promise.all([
-      fetch("https://gold-api.com"),
-      fetch("https://er-api.com")
+      fetch("https://gold-api.com"+"/price/XPT"),
+      fetch("https://er-api.com"+"/v6/latest/USD")
     ]);
     const xptData = await xptRes.json();
     const fxData = await fxRes.json();
