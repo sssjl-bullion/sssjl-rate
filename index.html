@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-<head><script id="qrFirstDownload">(function(){const p=new URLSearchParams(location.search);const isApp=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true||document.referrer.includes("android-app://");if(!isApp&&!p.get("home")&&localStorage.getItem("sssjl_installed")!=="1"){location.replace("install.html");}})();</script>
+<head><script id="qrFirstDownload">(function(){const isApp=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true||document.referrer.includes("android-app://")||/wv|SSSJL/i.test(navigator.userAgent);if(!isApp){location.replace("install.html");}})();</script>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#d4af37"><title>SSSJL Live Bullion Rate</title>
 <style>
