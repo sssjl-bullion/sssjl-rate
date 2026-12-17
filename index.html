@@ -193,12 +193,13 @@ th{color:#ffd700;background:#1b0d2e;position:sticky;top:0}
 <div class="card">
 <div class="row"><span>22K Gold (1g)</span><span style='color:#ffd700'>₹11,700.00</span><span style='color:#f87171'>-₹10 ▼</span></div>
 <div class="row"><span>22K Gold (8g)</span><span style='color:#ffd700'>₹93,600.00</span><span style='color:#f87171'>-₹80 ▼</span></div>
-<div class="row"><span>Silver (1g)</span><span style='color:#e5e7eb'>₹165.00</span><span style='color:#f87171'>-₹5 ▼</span></div>
 <div id="platinumRow" style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-top:1px solid rgba(212,175,55,0.25);font-size:13px;font-weight:bold">
   <span class="lbl-plat" style="color:#e0c3fc">Platinum (1g)</span>
   <span id="platRateVal" style="color:#ffd700">₹5,290.00</span>
-  <span id="platDiffVal" style="color:#25D366;font-size:11px">LIVE</span>
+  <span id="platDiffVal" style="color:#e0c3fc;font-size:11px">₹0 —</span>
 </div>
+<div class="row"><span>Silver (1g)</span><span style='color:#e5e7eb'>₹165.00</span><span style='color:#f87171'>-₹5 ▼</span></div>
+
 </div>
 
 <div class="card">
@@ -445,8 +446,9 @@ async function fetchLivePlatinumINR() {
       const formatted = "₹" + inrPerGram.toLocaleString("en-IN") + ".00";
       const el = document.getElementById("platRateVal");
       if (el) el.innerText = formatted;
+      if (typeof updatePlatDiffDisplay === 'function') updatePlatDiffDisplay(inrPerGram);
       const diffEl = document.getElementById("platDiffVal");
-      if (diffEl) diffEl.innerText = "LIVE API";
+      
 
       // Also sync inside Multi-Rate text if present
       document.body.innerHTML = document.body.innerHTML.replace(
@@ -459,6 +461,36 @@ async function fetchLivePlatinumINR() {
   }
 }
 window.addEventListener("load", fetchLivePlatinumINR);
+</script>
+<script id="platDiffCalcJS">
+function updatePlatDiffDisplay(newRate) {
+  var diffEl = document.getElementById("platDiffVal");
+  if (!diffEl) return;
+  var prev = parseFloat(localStorage.getItem("sssjl_prev_plat") || "0");
+  if (prev > 0 && prev !== newRate) {
+    var d = Math.round(newRate - prev);
+    if (d > 0) {
+      diffEl.innerText = "+₹" + d + " ▲";
+      diffEl.style.color = "#25D366";
+    } else {
+      diffEl.innerText = "-₹" + Math.abs(d) + " ▼";
+      diffEl.style.color = "#ff5252";
+    }
+  } else {
+    var savedDiff = localStorage.getItem("sssjl_last_plat_diff");
+    if (savedDiff) {
+      diffEl.innerText = savedDiff;
+      diffEl.style.color = savedDiff.indexOf("+") === 0 ? "#25D366" : (savedDiff.indexOf("-") === 0 ? "#ff5252" : "#e0c3fc");
+    } else {
+      diffEl.innerText = "₹0 —";
+      diffEl.style.color = "#e0c3fc";
+    }
+  }
+  if (prev > 0 && prev !== newRate) {
+    localStorage.setItem("sssjl_last_plat_diff", diffEl.innerText);
+  }
+  localStorage.setItem("sssjl_prev_plat", String(newRate));
+}
 </script>
 </body>
 </html>
