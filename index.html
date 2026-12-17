@@ -193,22 +193,7 @@ th{color:#ffd700;background:#1b0d2e;position:sticky;top:0}
 <div class="card">
 <div class="row"><span>22K Gold (1g)</span><span style='color:#ffd700'>₹11,700.00</span><span style='color:#f87171'>-₹10 ▼</span></div>
 <div class="row"><span>22K Gold (8g)</span><span style='color:#ffd700'>₹93,600.00</span><span style='color:#f87171'>-₹80 ▼</span></div>
-
-<div class="row"><span>Silver (1g)</span><span style='color:#e5e7eb'>₹165.00</span><span style='color:#f87171'>-₹5 ▼</span></div>
-
-</div>
-<div id="langToggleWrap"><button id="langToggleBtn" type="button" onclick="toggleLang()">தமிழ் / EN</button></div>
-<div id="rateAlertToast"></div>
-<div class="box">
-<img src="icon.png" style="width:62px;height:62px;border-radius:50%;border:2px solid #d4af37;margin-bottom:6px">
-<div style="color:#ffd700;font-weight:bold;font-size:15px">SARAVANA STORES ( JEWEL ) SUPER LIMITED</div>
-<div style="color:#b8a9c9;font-size:11px;margin-top:4px">17-12-2026 11:32 AM</div>
-<div id="rateUpdatedTag" style="color:#ffd700; font-size:11px; font-weight:bold; letter-spacing:1px; margin-top:3px;">RATE UPDATED</div>
-
-<div class="card">
-<div class="row"><span>22K Gold (1g)</span><span style='color:#ffd700'><span id="platRateVal"><span id="platDiffVal">₹0 —</span></span></span><span style='color:#f87171'>-₹10 ▼</span></div>
-<div class="row"><span>Platinum (1g)</span><span style='color:#ffd700'>₹93,600.00</span><span style='color:#f87171'>-₹80 ▼</span></div>
-
+<div class="row"><span>Platinum (1g)</span><span style='color:#ffd700'><span id="platRateVal">₹5,290.00</span></span><span style='color:#f87171'><span id="platDiffVal">₹0 —</span></span></div>
 <div class="row"><span>Silver (1g)</span><span style='color:#e5e7eb'>₹165.00</span><span style='color:#f87171'>-₹5 ▼</span></div>
 
 </div>
@@ -457,7 +442,7 @@ async function fetchLivePlatinumINR() {
       const formatted = "₹" + inrPerGram.toLocaleString("en-IN") + ".00";
       const el = document.getElementById("platRateVal");
       if (el) el.innerText = formatted;
-      if (typeof updatePlatDiffDisplay === 'function') updatePlatDiffDisplay(inrPerGram);
+      if (typeof updatePlatDiffDisplay === "function") updatePlatDiffDisplay(inrPerGram);
       const diffEl = document.getElementById("platDiffVal");
       
 
