@@ -104,13 +104,13 @@ th{color:#ffd700;background:#1b0d2e;position:sticky;top:0}
       <div style="width: 60px;"></div>
     </div>
 
-    <!-- Session, Platinum & Silver Pure Inputs -->
-    <div style="display: flex; gap: 8px; margin-bottom: 12px; background: #231238; padding: 10px; border-radius: 8px; border: 1px solid #3b205c;">
-      <div style="flex: 1.2;">
+    <!-- Session & Platinum Inputs (Silver Pure auto-syncs with Silver) -->
+    <div style="display: flex; gap: 10px; margin-bottom: 12px; background: #231238; padding: 10px; border-radius: 8px; border: 1px solid #3b205c;">
+      <div style="flex: 1;">
         <label style="font-size: 11px; color: #b8a9c9; display: block;">SESSION</label>
         <select id="mr_session" onchange="refreshMultiRateFormat()" style="
-          width: 100%; padding: 6px; background: #160b24; color: #fff;
-          border: 1px solid #555; border-radius: 4px; margin-top: 3px; font-size: 12px;">
+          width: 100%; padding: 7px; background: #160b24; color: #fff;
+          border: 1px solid #555; border-radius: 4px; margin-top: 3px; font-size: 13px;">
           <option value="MORNING RATE">MORNING RATE</option>
           <option value="EVENING RATE">EVENING RATE</option>
         </select>
@@ -118,20 +118,14 @@ th{color:#ffd700;background:#1b0d2e;position:sticky;top:0}
       <div style="flex: 1;">
         <label style="font-size: 11px; color: #b8a9c9; display: block;">PLATINUM</label>
         <input type="text" id="mr_plat" value="5310" oninput="refreshMultiRateFormat()" style="
-          width: 100%; padding: 6px; background: #160b24; color: #ffd700;
-          border: 1px solid #555; border-radius: 4px; margin-top: 3px; box-sizing: border-box; font-size: 13px;">
-      </div>
-      <div style="flex: 1;">
-        <label style="font-size: 11px; color: #b8a9c9; display: block;">SILVER PURE</label>
-        <input type="text" id="mr_silpure" value="152.00" oninput="refreshMultiRateFormat()" style="
-          width: 100%; padding: 6px; background: #160b24; color: #ffd700;
+          width: 100%; padding: 7px; background: #160b24; color: #ffd700;
           border: 1px solid #555; border-radius: 4px; margin-top: 3px; box-sizing: border-box; font-size: 13px;">
       </div>
     </div>
 
     <!-- LOCKED / NON-EDITABLE RATE DISPLAY BOX -->
     <label style="font-size: 12px; color: #b8a9c9; display: block; margin-bottom: 5px;">
-      Today's Multi-Rate (Locked - Edit/Delete Panna Mudiyathu):
+      Today's Multi-Rate (Locked):
     </label>
     <pre id="mr_output" style="
       width: 100%; background: #231238; color: #ffffff; border: 1px solid #d4af37;
@@ -189,13 +183,10 @@ th{color:#ffd700;background:#1b0d2e;position:sticky;top:0}
   }
 
   function openMultiRate3rdPage() {
-    // Remember that 3rd page is open even if website auto-refreshes
     sessionStorage.setItem("sssjl_mr_is_open", "true");
 
     const savedPlat = localStorage.getItem("sssjl_mr_plat");
-    const savedSilPure = localStorage.getItem("sssjl_mr_silpure");
     if (savedPlat) document.getElementById("mr_plat").value = savedPlat;
-    if (savedSilPure) document.getElementById("mr_silpure").value = savedSilPure;
 
     const hr = new Date().getHours();
     document.getElementById("mr_session").value = hr < 15 ? "MORNING RATE" : "EVENING RATE";
@@ -205,7 +196,6 @@ th{color:#ffd700;background:#1b0d2e;position:sticky;top:0}
   }
 
   function closeMultiRate3rdPage() {
-    // Close ONLY when user clicks Back button
     sessionStorage.removeItem("sssjl_mr_is_open");
     document.getElementById("multiRate3rdPage").style.display = "none";
   }
@@ -213,11 +203,9 @@ th{color:#ffd700;background:#1b0d2e;position:sticky;top:0}
   function refreshMultiRateFormat() {
     const r = extractPageRates();
     const plat = document.getElementById("mr_plat").value;
-    const silPure = document.getElementById("mr_silpure").value;
     const session = document.getElementById("mr_session").value;
 
     localStorage.setItem("sssjl_mr_plat", plat);
-    localStorage.setItem("sssjl_mr_silpure", silPure);
 
     const now = new Date();
     const dd = String(now.getDate()).padStart(2, '0');
@@ -242,7 +230,7 @@ MARKET RATE 22KT = ${r.g22} (${r.gDiff})
   GOLD 18KT = ${r.g18}
    PLATINUM = ${plat}
      SILVER = ${r.sil} (${r.sDiff})
-SILVER PURE = ${silPure}`;
+SILVER PURE = ${r.sil}`;
 
     document.getElementById("mr_output").innerText = currentMultiRateString;
     updateWALink();
@@ -261,7 +249,6 @@ SILVER PURE = ${silPure}`;
     }
   }
 
-  // Keep 3rd page open across auto-reloads until user explicitly clicks Back
   window.addEventListener("DOMContentLoaded", function() {
     if (sessionStorage.getItem("sssjl_mr_is_open") === "true") {
       openMultiRate3rdPage();
@@ -269,6 +256,9 @@ SILVER PURE = ${silPure}`;
   });
 </script>
 <!-- MULTI RATE BUTTON & 3RD PAGE END -->
+
+
+
 
 
 
