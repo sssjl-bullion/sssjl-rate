@@ -73,9 +73,8 @@ th{color:#ffd700;background:#1b0d2e;position:sticky;top:0}
 
 
 <div class="card">
-<div style="color:#d4af37;font-size:12px;font-weight:bold">FULL RATE HISTORY</div>
 
-<!-- MULTI RATE BUTTON & 3RD PAGE START -->
+<!-- MULTI RATE BUTTON START -->
 <div style="text-align:center; margin-top:10px; margin-bottom:14px;">
   <button type="button" onclick="openMultiRate3rdPage()" style="
     background: linear-gradient(135deg, #d4af37, #ffd700);
@@ -86,7 +85,43 @@ th{color:#ffd700;background:#1b0d2e;position:sticky;top:0}
     📊 MULTI RATE
   </button>
 </div>
+<!-- MULTI RATE BUTTON END -->
 
+<div style="color:#d4af37;font-size:12px;font-weight:bold">FULL RATE HISTORY</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="sbox">
+<input type="text" id="srch" maxlength="10" placeholder="DDMMYYYY (e.g. 13122026)" oninput="fmtDate(this)">
+<button class="sbtn" onclick="filterHist()">Search</button>
+</div>
+<div style="max-height:220px;overflow-y:auto">
+<table id="htbl"><tr><th>Date & Time</th><th>22K Gold</th><th>Silver</th></tr><tr><td>16-12-2026 10:02 AM</td><td style='color:#ffd700'>₹11,710</td><td style='color:#e5e7eb'>₹165.00</td></tr><tr><td>15-12-2026 09:58 AM</td><td style='color:#ffd700'>₹11,725</td><td style='color:#e5e7eb'>₹165.00</td></tr><tr><td>14-12-2026 10:11 AM</td><td style='color:#ffd700'>₹11,775</td><td style='color:#e5e7eb'>₹170.00</td></tr><tr><td>12-12-2026 09:48 AM</td><td style='color:#ffd700'>₹11,865</td><td style='color:#e5e7eb'>₹170.00</td></tr></table>
+</div>
+</div>
+
+<div style="color:#d4af37;font-size:12px;font-weight:bold;margin-top:8px">SSSJL <span class="dot">● LIVE</span> BULLION RATE</div>
+<div style="color:#b8a9c9;font-size:10px;margin-top:8px;line-height:1.4">T. Nagar � Purasawalkam � Chromepet � Porur � Madurai � Coimbatore<br>Customer Care: 044-2434 5555</div>
+</div>
+<script>
+function calc(){let wEl=document.getElementById("w");let mEl=document.getElementById("m");let vaEl=document.getElementById("va");let brk=document.getElementById("brk");let r=parseFloat(mEl.value)||0;let w=parseFloat(wEl.value)||0;let vaP=parseFloat(vaEl.value)||0;sessionStorage.setItem("cw",wEl.value);sessionStorage.setItem("cm",mEl.selectedIndex);sessionStorage.setItem("cva",vaEl.selectedIndex);if(w<=0){brk.style.setProperty("display","none","important");return;}brk.style.setProperty("display","block","important");let base=r*w;let vaAmt=base*(vaP/100);let gstAmt=(base+vaAmt)*0.03;let tot=base+vaAmt+gstAmt;document.getElementById("lbl_g").innerText=w+"g Rate";document.getElementById("val_g").innerText="₹"+Math.round(base).toLocaleString("en-IN");document.getElementById("lbl_va").innerText="V.A ("+vaP+"%)";document.getElementById("val_va").innerText="₹"+Math.round(vaAmt).toLocaleString("en-IN");document.getElementById("val_gst").innerText="₹"+Math.round(gstAmt).toLocaleString("en-IN");document.getElementById("out").innerText="Grand Total: ₹"+Math.round(tot).toLocaleString("en-IN");}window.addEventListener("DOMContentLoaded",function(){let sw=sessionStorage.getItem("cw");if(sw){document.getElementById("w").value=sw;document.getElementById("m").selectedIndex=sessionStorage.getItem("cm")||0;document.getElementById("va").selectedIndex=sessionStorage.getItem("cva")||10;calc();}});
+function fmtDate(el){let v=el.value.replace(/\D/g,"");if(v.length>4)v=v.slice(0,2)+"-"+v.slice(2,4)+"-"+v.slice(4,8);else if(v.length>2)v=v.slice(0,2)+"-"+v.slice(2);el.value=v;if(v==="")filterHist();}
+function filterHist(){const inp=document.getElementById("srch");const tb=document.getElementById("htbl");if(!inp||!tb)return;const q=inp.value.replace(/[^0-9]/g,"");const rows=Array.from(tb.querySelectorAll("tr")).filter(r=>r.querySelector("td"));if(q.length===0){rows.forEach((r,i)=>r.style.display=(i===0)?"":"none");return;}if(q.length!==8){rows.forEach(r=>r.style.display="none");return;}rows.forEach(r=>{const d=r.cells[0].textContent.replace(/[^0-9]/g,"").slice(0,8);r.style.display=(d===q)?"":"none";});}
+window.addEventListener("load",function(){const inp=document.getElementById("srch");if(inp){inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();filterHist();}});}filterHist();});
+</script>
+<!-- MULTI RATE 3RD PAGE START -->
 <div id="multiRate3rdPage" style="
   display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
   background: #160b24; color: #ffffff; z-index: 999999; overflow-y: auto;
@@ -245,12 +280,10 @@ SILVER PURE = ${r.sil}`;
   }
 
   function triggerWhatsAppShare() {
-    // 1. Copy to clipboard automatically as backup
     if (navigator.clipboard) {
       navigator.clipboard.writeText(currentMultiRateString).catch(() => {});
     }
 
-    // 2. Use Native Share API on Mobile/PWA if supported (Never gets blocked!)
     if (navigator.share) {
       navigator.share({
         title: "SSSJL Multi Rate",
@@ -259,11 +292,9 @@ SILVER PURE = ${r.sil}`;
       return;
     }
 
-    // 3. Direct App / Same-Window Navigation (Bypasses target="_blank" about:blank#blocked)
     const encoded = encodeURIComponent(currentMultiRateString);
     window.location.href = "whatsapp://send?text=" + encoded;
     
-    // Fallback to web URL if desktop app isn't installed
     setTimeout(function() {
       window.location.href = "https://whatsapp.com" + encoded;
     }, 800);
@@ -275,38 +306,9 @@ SILVER PURE = ${r.sil}`;
     }
   });
 </script>
-<!-- MULTI RATE BUTTON & 3RD PAGE END -->
+<!-- MULTI RATE 3RD PAGE END -->
 
-
-
-
-
-
-
-
-
-
-
-
-
-<div class="sbox">
-<input type="text" id="srch" maxlength="10" placeholder="DDMMYYYY (e.g. 13122026)" oninput="fmtDate(this)">
-<button class="sbtn" onclick="filterHist()">Search</button>
-</div>
-<div style="max-height:220px;overflow-y:auto">
-<table id="htbl"><tr><th>Date & Time</th><th>22K Gold</th><th>Silver</th></tr><tr><td>16-12-2026 10:02 AM</td><td style='color:#ffd700'>₹11,710</td><td style='color:#e5e7eb'>₹165.00</td></tr><tr><td>15-12-2026 09:58 AM</td><td style='color:#ffd700'>₹11,725</td><td style='color:#e5e7eb'>₹165.00</td></tr><tr><td>14-12-2026 10:11 AM</td><td style='color:#ffd700'>₹11,775</td><td style='color:#e5e7eb'>₹170.00</td></tr><tr><td>12-12-2026 09:48 AM</td><td style='color:#ffd700'>₹11,865</td><td style='color:#e5e7eb'>₹170.00</td></tr></table>
-</div>
-</div>
-
-<div style="color:#d4af37;font-size:12px;font-weight:bold;margin-top:8px">SSSJL <span class="dot">● LIVE</span> BULLION RATE</div>
-<div style="color:#b8a9c9;font-size:10px;margin-top:8px;line-height:1.4">T. Nagar � Purasawalkam � Chromepet � Porur � Madurai � Coimbatore<br>Customer Care: 044-2434 5555</div>
-</div>
-<script>
-function calc(){let wEl=document.getElementById("w");let mEl=document.getElementById("m");let vaEl=document.getElementById("va");let brk=document.getElementById("brk");let r=parseFloat(mEl.value)||0;let w=parseFloat(wEl.value)||0;let vaP=parseFloat(vaEl.value)||0;sessionStorage.setItem("cw",wEl.value);sessionStorage.setItem("cm",mEl.selectedIndex);sessionStorage.setItem("cva",vaEl.selectedIndex);if(w<=0){brk.style.setProperty("display","none","important");return;}brk.style.setProperty("display","block","important");let base=r*w;let vaAmt=base*(vaP/100);let gstAmt=(base+vaAmt)*0.03;let tot=base+vaAmt+gstAmt;document.getElementById("lbl_g").innerText=w+"g Rate";document.getElementById("val_g").innerText="₹"+Math.round(base).toLocaleString("en-IN");document.getElementById("lbl_va").innerText="V.A ("+vaP+"%)";document.getElementById("val_va").innerText="₹"+Math.round(vaAmt).toLocaleString("en-IN");document.getElementById("val_gst").innerText="₹"+Math.round(gstAmt).toLocaleString("en-IN");document.getElementById("out").innerText="Grand Total: ₹"+Math.round(tot).toLocaleString("en-IN");}window.addEventListener("DOMContentLoaded",function(){let sw=sessionStorage.getItem("cw");if(sw){document.getElementById("w").value=sw;document.getElementById("m").selectedIndex=sessionStorage.getItem("cm")||0;document.getElementById("va").selectedIndex=sessionStorage.getItem("cva")||10;calc();}});
-function fmtDate(el){let v=el.value.replace(/\D/g,"");if(v.length>4)v=v.slice(0,2)+"-"+v.slice(2,4)+"-"+v.slice(4,8);else if(v.length>2)v=v.slice(0,2)+"-"+v.slice(2);el.value=v;if(v==="")filterHist();}
-function filterHist(){const inp=document.getElementById("srch");const tb=document.getElementById("htbl");if(!inp||!tb)return;const q=inp.value.replace(/[^0-9]/g,"");const rows=Array.from(tb.querySelectorAll("tr")).filter(r=>r.querySelector("td"));if(q.length===0){rows.forEach((r,i)=>r.style.display=(i===0)?"":"none");return;}if(q.length!==8){rows.forEach(r=>r.style.display="none");return;}rows.forEach(r=>{const d=r.cells[0].textContent.replace(/[^0-9]/g,"").slice(0,8);r.style.display=(d===q)?"":"none";});}
-window.addEventListener("load",function(){const inp=document.getElementById("srch");if(inp){inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();filterHist();}});}filterHist();});
-</script></body>
+</body>
 </html>
 
 
