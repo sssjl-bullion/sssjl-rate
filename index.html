@@ -39,6 +39,57 @@ th{color:#ffd700;background:#1b0d2e;position:sticky;top:0}
 
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script><script src="alerts.js?v=1" defer></script><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="SSSJL Rate"><link rel="apple-touch-icon" href="icon.png">
 <style id="hideScrollCSS">html,body,*{scrollbar-width:none !important;-ms-overflow-style:none !important}html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none !important;width:0 !important;height:0 !important}</style>
+<style id="uniformBtnBoxCSS">
+#sssjlActionBox {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  background: rgba(26, 11, 46, 0.92);
+  border: 1.5px solid #d4af37;
+  border-radius: 12px;
+  padding: 10px;
+  margin: 10px auto;
+  width: 100%;
+  max-width: 440px;
+  box-sizing: border-box;
+}
+#sssjlActionBox a,
+#sssjlActionBox button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  width: 100% !important;
+  height: 46px !important;
+  min-height: 46px !important;
+  max-height: 46px !important;
+  margin: 0 !important;
+  padding: 4px 6px !important;
+  border-radius: 8px !important;
+  font-size: 11.5px !important;
+  font-weight: bold !important;
+  line-height: 1.2 !important;
+  text-decoration: none !important;
+  box-sizing: border-box !important;
+  cursor: pointer !important;
+  overflow: hidden;
+}
+#sssjlActionBox .btn-wa-u {
+  background: linear-gradient(135deg, #25D366, #128C7E) !important;
+  color: #fff !important;
+  border: none !important;
+}
+#sssjlActionBox .btn-qr-u {
+  background: #2b1347 !important;
+  color: #ffd700 !important;
+  border: 1px solid #d4af37 !important;
+}
+#sssjlActionBox .btn-mr-u {
+  background: linear-gradient(135deg, #ffd700, #d4af37) !important;
+  color: #160b24 !important;
+  border: none !important;
+}
+</style>
 </head>
 <body>
 <div class="box">
@@ -72,7 +123,7 @@ th{color:#ffd700;background:#1b0d2e;position:sticky;top:0}
 </div>
 </div>
 
-<a class="wa-btn" href="https://wa.me/?text=%2ASARAVANA%20STORES%20%28JEWEL%29%20SUPER%20LIMITED%2A%0ALive%20Bullion%20Rate%20%2812-12-2026%2009%3A48%20AM%29%0A%0A%E2%80%A2%2022K%20Gold%20%281g%29%3A%20%E2%82%B911%2C865.00%20%28%2B%E2%82%B985%20%E2%96%B2%29%0A%E2%80%A2%2022K%20Gold%20%288g%29%3A%20%E2%82%B994%2C920.00%0A%E2%80%A2%20Silver%20%281g%29%3A%20%E2%82%B9170.00%20%28%E2%82%B90%29%0A%0ALive%20Link%3A%20https%3A//sssjl-bullion.github.io/sssjl-rate/">&#128242; Share Rate on WhatsApp</a><a href="install.html?view=1" style="display:inline-block;background:#2b1347;color:#ffd700;border:1px solid #d4af37;padding:8px 14px;border-radius:8px;font-weight:bold;text-decoration:none;font-size:13px">&#128241; QR Code / App Share</a>
+<div id="sssjlActionBox"><a class="btn-wa-u" class="wa-btn" href="https://wa.me/?text=%2ASARAVANA%20STORES%20%28JEWEL%29%20SUPER%20LIMITED%2A%0ALive%20Bullion%20Rate%20%2812-12-2026%2009%3A48%20AM%29%0A%0A%E2%80%A2%2022K%20Gold%20%281g%29%3A%20%E2%82%B911%2C865.00%20%28%2B%E2%82%B985%20%E2%96%B2%29%0A%E2%80%A2%2022K%20Gold%20%288g%29%3A%20%E2%82%B994%2C920.00%0A%E2%80%A2%20Silver%20%281g%29%3A%20%E2%82%B9170.00%20%28%E2%82%B90%29%0A%0ALive%20Link%3A%20https%3A//sssjl-bullion.github.io/sssjl-rate/">&#128242; Share Rate on WhatsApp</a><button class="btn-mr-u" type="button" onclick="openMR()" >&#128202; MULTI RATE</button></div>
 
 
 <div class="card">
