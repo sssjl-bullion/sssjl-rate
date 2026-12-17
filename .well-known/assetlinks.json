@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.sssjl_bullion.twa",
+      "sha256_cert_fingerprints": [
+        "37:4D:AB:C6:B1:47:39:CE:3E:E5:C8:8B:AB:6C:12:BD:DC:47:0F:4C:BC:21:A6:1C:25:70:C4:FC:57:8F:DA:04"
+      ]
+    }
+  }
+]
