@@ -149,7 +149,7 @@ th{color:#ffd700;background:#1b0d2e;position:sticky;top:0}
 <div class="card">
 <div class="row"><span>22K Gold (1g)</span><span style='color:#ffd700'>₹11,675.00</span><span style='color:#f87171'>-₹25 ▼</span></div>
 <div class="row"><span>22K Gold (8g)</span><span style='color:#ffd700'>₹93,400.00</span><span style='color:#f87171'>-₹200 ▼</span></div>
-<div class="row"><span>Platinum (1g)</span><span style='color:#ffd700'><span id="platRateVal">₹5,290.00</span></span><span style='color:#f87171'><span id="platDiffVal" style="color:#9e9e9e !important">₹0 =</span></span></div>
+<div class="row"><span>Platinum (1g)</span><span style='color:#ffd700'><span id="platRateVal">₹5,290.00</span></span><span style='color:#f87171'><span id="platDiffVal" style="color:#9e9e9e !important">=</span></span></div>
 <div class="row"><span>Silver (1g)</span><span style='color:#e5e7eb'>₹165.00</span><span style='color:#f87171'>-₹5 ▼</span></div>
 
 </div>
@@ -391,7 +391,7 @@ function updatePlatDiffDisplay(newRate) {
       diffEl.innerText = savedDiff;
       diffEl.style.color = savedDiff.indexOf("+") === 0 ? "#25D366" : (savedDiff.indexOf("-") === 0 ? "#ff5252" : "#9e9e9e");
     } else {
-      diffEl.innerText = "₹0 =";
+      diffEl.innerText = "=";
       diffEl.style.color = "#9e9e9e";
     }
   }
@@ -401,7 +401,7 @@ function updatePlatDiffDisplay(newRate) {
   localStorage.setItem("sssjl_prev_plat", String(newRate));
 }
 </script>
-<script>let dp;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;let b=document.createElement("button");b.innerText="📲 INSTALL APP";b.style="position:fixed;bottom:14px;right:14px;z-index:99999;background:linear-gradient(135deg,#ffd700,#d4af37);color:#160b24;font-weight:bold;border:2px solid #fff;padding:10px 16px;border-radius:30px;box-shadow:0 4px 15px rgba(0,0,0,.6);cursor:pointer;font-size:13px";b.onclick=()=>{dp.prompt();b.remove()};document.body.appendChild(b)});</script><script id="hideZeroDiff">document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll("span,div,td").forEach(e=>{if(e.children.length===0&&/^[+-]?(?:₹|&#8377;)\s*0(?:\.00)?$/.test(e.textContent.trim()))e.textContent="";});});</script></body>
+<script>let dp;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;let b=document.createElement("button");b.innerText="📲 INSTALL APP";b.style="position:fixed;bottom:14px;right:14px;z-index:99999;background:linear-gradient(135deg,#ffd700,#d4af37);color:#160b24;font-weight:bold;border:2px solid #fff;padding:10px 16px;border-radius:30px;box-shadow:0 4px 15px rgba(0,0,0,.6);cursor:pointer;font-size:13px";b.onclick=()=>{dp.prompt();b.remove()};document.body.appendChild(b)});</script><script id="hideZeroDiff">document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll("span,div,td").forEach(e=>{if(e.children.length===0&&/^[+-]?(?:₹|&#8377;)\s*0(?:\.00)?\s*[-▲▼]?$/.test(e.textContent.trim()))e.textContent="";});});</script></body>
 </html>
 
 
