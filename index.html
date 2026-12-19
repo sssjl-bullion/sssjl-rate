@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-<head><script id="qrFirstDownload">(function(){const p=new URLSearchParams(location.search);const isMob=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);const isApp=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true||document.referrer.includes("android-app://")||/wv|SSSJL/i.test(navigator.userAgent);if(isMob&&!isApp&&!p.get("live")){location.replace("install.html");}})();</script>
+<head><script id="stopReloadHist">(function(){var origR=window.location.reload.bind(window.location);window.location.reload=function(){var m=document.getElementById("histModal");if(m&&m.style.display==="block")return;origR();};if(navigator.serviceWorker){navigator.serviceWorker.addEventListener("controllerchange",function(e){var m=document.getElementById("histModal");if(m&&m.style.display==="block")e.stopImmediatePropagation();},true);}})();</script><script id="qrFirstDownload">(function(){const p=new URLSearchParams(location.search);const isMob=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);const isApp=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true||document.referrer.includes("android-app://")||/wv|SSSJL/i.test(navigator.userAgent);if(isMob&&!isApp&&!p.get("live")){location.replace("install.html");}})();</script>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#d4af37"><title>SSSJL Live Bullion Rate</title>
 <style>
