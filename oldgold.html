@@ -227,5 +227,5 @@ function runOldCalc() {
 }
 window.addEventListener("DOMContentLoaded", runOldCalc);
 </script>
-<script id="brandHideJS">function applyBrandHide(){var st=!!document.getElementById("brandHideCSS");document.querySelectorAll("div,span,p,h1,h2,h3,a,td,th,li,b,strong").forEach(function(e){if(e.children.length===0&&/SARAVANA STORES|SSSJL|T\.\s*Nagar|044-2434/i.test(e.textContent)){e.style.visibility=st?"hidden":"";}});}window.addEventListener("DOMContentLoaded",applyBrandHide);setInterval(applyBrandHide,600);</script></body>
+<script id="brandHideJS">function applyBrandHide(){var st=!!document.getElementById("brandHideCSS");document.querySelectorAll("div,span,p,h1,h2,h3,a,td,th,li,b,strong").forEach(function(e){var tx=e.textContent.trim();if(tx.length>0&&tx.length<120&&/SARAVANA STORES|SSSJL|LIVE BULLION RATE|T\.\s*Nagar|Purasawalkam|Customer Care|044-2434/i.test(tx)){e.style.visibility=st?"hidden":"";}});}window.addEventListener("DOMContentLoaded",applyBrandHide);setInterval(applyBrandHide,600);</script></body>
 </html>
